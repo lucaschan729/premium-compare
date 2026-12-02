@@ -1,994 +1,705 @@
-<!DOCTYPE html>
-<html lang="zh-HK">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0c1322">
-<title>整付 vs 5年繳預繳 回報對比</title>
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-<style>
-:root{--navy:#141a2e;--navy2:#252e4d;--gold:#c47f22;--gold2:#e8a33d;--soft:#fff8ec;--line:#e3e7f0;--line2:#cbd2e0;--mut:#6c778c;--bg:#f1f3f8;--red:#dc2626;--teal:#0f766e;--blue:#1d4ed8;color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"PingFang HK","PingFang SC","Microsoft JhengHei","Microsoft YaHei","Noto Sans TC","Noto Sans SC",sans-serif;background:var(--bg);color:var(--navy);-webkit-font-smoothing:antialiased;line-height:1.5;font-variant-numeric:tabular-nums}
-button,input,select{font-family:inherit}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+  <!DOCTYPE html>
+  <html lang="zh-HK">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>整付 vs 5年繳預繳 回報對比</title>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <style>
+  :root{--navy:#141a2e;--navy2:#252e4d;--gold:#c47f22;--gold2:#e8a33d;--soft:#fff8ec;--line:#e3e7f0;--line2:#cbd2e0;--mut:#6c778c;--bg:#f1f3f8;--red:#dc2626;--teal:#0f766e;--blue:#1d4ed8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"PingFang HK","PingFang SC","Microsoft JhengHei","Microsoft YaHei","Noto Sans TC","Noto Sans SC",sans-serif;background:var(--bg);color:var(--navy);-webkit-font-smoothing:antialiased;line-height:1.5}
 
-header{position:relative;overflow:hidden;background:linear-gradient(135deg,#0c1322 0%,#161d33 55%,#2a3252 100%);color:#fff;padding:24px 20px 104px}
-header::before{content:"";position:absolute;right:-200px;top:-300px;width:560px;height:560px;border-radius:50%;background:rgba(232,163,61,.10);border:90px solid rgba(232,163,61,.17);pointer-events:none}
-header::after{content:"";position:absolute;left:-150px;bottom:-270px;width:460px;height:460px;border-radius:50%;background:rgba(255,255,255,.05);pointer-events:none}
-.hd{max-width:1120px;margin:0 auto;position:relative;z-index:1}
-.top{display:flex;justify-content:flex-end;margin-bottom:6px}
-.lang{display:inline-flex;padding:4px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.lang button{border:0;background:transparent;color:#d9deea;font-size:14px;font-weight:600;padding:7px 18px;border-radius:99px;cursor:pointer;transition:.15s}
-.lang button:hover{color:#fff}
-.lang button.on{background:var(--gold2);color:#1a1f33;box-shadow:0 2px 8px rgba(232,163,61,.45)}
-.eyebrow{font-size:12px;letter-spacing:5px;color:#f2c25c;font-weight:500;margin-bottom:8px}
-header h1{margin:0;font-size:38px;letter-spacing:2px;font-weight:800;line-height:1.25}
-header h1 em{font-style:normal;color:var(--gold2)}
-header p{margin:14px 0 0;max-width:720px;color:#c6ccdb;font-size:15.5px;line-height:1.75}
+  /* ---------- 頁首 ---------- */
+  header{position:relative;overflow:hidden;background:linear-gradient(135deg,#0c1322 0%,#161d33 55%,#2a3252 100%);color:#fff;padding:24px 20px 104px}
+  header::before{content:"";position:absolute;right:-200px;top:-300px;width:560px;height:560px;border-radius:50%;background:rgba(232,163,61,.10);border:90px solid rgba(232,163,61,.17);pointer-events:none}
+  header::after{content:"";position:absolute;left:-150px;bottom:-270px;width:460px;height:460px;border-radius:50%;background:rgba(255,255,255,.05);pointer-events:none}
+  .hd{max-width:1120px;margin:0 auto;position:relative;z-index:1}
+  .top{display:flex;justify-content:flex-end;margin-bottom:6px}
+  .lang{display:inline-flex;padding:4px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .lang button{border:0;background:transparent;color:#d9deea;font-size:14px;font-weight:600;padding:7px 18px;border-radius:99px;cursor:pointer;font-family:inherit;transition:.15s}
+  .lang button:hover{color:#fff}
+  .lang button.on{background:var(--gold2);color:#1a1f33;box-shadow:0 2px 8px rgba(232,163,61,.45)}
+  .eyebrow{font-size:12px;letter-spacing:5px;color:#f2c25c;font-weight:500;margin-bottom:8px}
+  header h1{margin:0;font-size:38px;letter-spacing:2px;font-weight:800;line-height:1.25}
+  header h1 em{font-style:normal;color:var(--gold2)}
+  header p{margin:14px 0 0;max-width:680px;color:#c6ccdb;font-size:15.5px;line-height:1.75}
 
-main{max-width:1120px;margin:-64px auto 0;padding:0 14px 28px;position:relative;z-index:2}
-section{background:#fff;border:1px solid #e6e9f2;border-radius:22px;padding:26px;margin-bottom:20px;box-shadow:0 1px 2px rgba(20,26,46,.04),0 12px 32px rgba(20,26,46,.08);scroll-margin-top:92px}
-h2{margin:0 0 18px;font-size:19px;font-weight:800;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-h2 i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#eeae48,#b9742a);color:#fff;font-size:16px;font-weight:800;flex:none;box-shadow:0 6px 14px rgba(196,127,34,.35)}
-h2 small{font-weight:400;color:var(--mut);font-size:12.5px}
-.hide{display:none!important}
-input[type=text],input[type=number],select{border:1px solid var(--line2);border-radius:11px;padding:8px 10px;font-size:14px;background:#fff;color:var(--navy);outline:none;transition:.15s}
-input:focus,select:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(232,163,61,.22)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.fd{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#f8f9fc}
-.fd label{display:block;font-size:12px;color:var(--mut);margin-bottom:6px}
-.fd input,.fd select{width:100%;font-size:17px;font-weight:700}
-.fd .hint{font-size:12px;color:var(--teal);margin-top:6px;min-height:18px}
-.mini{height:6px;border-radius:99px;background:#e3e7f0;margin-top:8px;overflow:hidden}
-.mini i{display:block;height:100%;width:0;border-radius:99px;background:var(--blue);transition:width .2s}
-.mini.b i{background:var(--gold2)}
-
-.modebar{position:sticky;top:8px;z-index:30;margin-bottom:20px}
-.stickycard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 8px 24px rgba(20,26,46,.14)}
-.jump{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:2px 2px 8px}
-.jump button{flex:none;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;color:var(--navy);cursor:pointer}
-.jump button:hover,.jump button.on{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
-.hintk{margin-left:auto;font-size:12px;color:var(--mut);white-space:nowrap;padding-right:4px}
-.tabs{display:flex;padding:0}
-.tabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:12px;font-size:15px;font-weight:700;color:var(--mut);cursor:pointer;transition:.15s}
-.tabs button.on{background:linear-gradient(135deg,#0c1322,#2a3252);color:var(--gold2);box-shadow:0 4px 12px rgba(20,26,46,.28)}
-
-.sel{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-.sel b{font-size:28px}
-.sel span{font-size:18px;color:var(--gold);font-weight:700}
-input[type=range]{width:100%;accent-color:var(--gold2);margin:8px 0}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
-.chips button,.btn{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;color:var(--navy);transition:.15s}
-.chips button:hover,.btn:hover{border-color:var(--gold2);color:var(--gold)}
-.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-#cols button.on,#xcols button.on,#xsheets button.on{background:var(--gold2);border-color:var(--gold2);color:#1a1f33;font-weight:700}
-.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
-.btn.pri:hover{color:#fff;background:var(--navy2)}
-.btn.gold{background:linear-gradient(135deg,#eeae48,#d18a2a);color:#1a1f33;border-color:transparent;font-weight:700;padding:11px 24px;font-size:15px;border-radius:12px;box-shadow:0 6px 16px rgba(196,127,34,.35)}
-.btn.gold:hover{color:#1a1f33;filter:brightness(1.06)}
-.step{border:1px solid var(--line);border-radius:16px;padding:14px 16px 4px;margin-bottom:12px;background:#f8f9fc}
-.sl{font-size:14px;font-weight:700;margin-bottom:10px}
-.sl small{font-weight:400;color:var(--mut)}
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px}
-.pn{border:1px solid var(--line);border-radius:16px;padding:14px;background:#f8f9fc}
-.pn.A{border-top:4px solid var(--blue)}
-.pn.B{border-top:4px solid var(--gold2)}
-.ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.ph small{color:var(--mut);font-size:13px}
-.tag{display:inline-block;min-width:64px;text-align:center;padding:4px 12px;border-radius:999px;color:#fff;font-weight:700;font-size:12px}
-.tag.A{background:var(--blue)}.tag.B{background:var(--gold)}.tag.E{background:var(--mut)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.tile{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
-.tile small{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}
-.tile b{font-size:17px}
-.tile.hi{background:linear-gradient(135deg,#fff8ec,#fdebc8);border-color:#f3cf8a}
-.tile.hi b{color:var(--gold)}
-.miles{display:flex;flex-direction:column;gap:8px;margin:2px 0 12px}
-.mile{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.mile .tag{flex:none}
-.mile button{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer;color:var(--navy)}
-.mile button:hover:not(:disabled){border-color:var(--gold2);color:var(--gold)}
-.mile button:disabled{opacity:.4;cursor:not-allowed}
-.bars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
-.barbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f8f9fc}
-.bh{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);margin-bottom:6px}
-.track{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px;font-weight:700}
-.track .nm{width:72px;flex:none}
-.track .nm.a{color:var(--blue)}
-.track .nm.b{color:#9a6708}
-.track .g{flex:1;background:#e3e7f0;border-radius:99px;height:8px;overflow:hidden}
-.track i{display:block;height:100%;border-radius:99px}
-.track i.a{background:var(--blue)}
-.track i.b{background:var(--gold2)}
-.foot{font-size:14px;font-weight:600;background:var(--soft);border:1px solid #f3cf8a;border-radius:12px;padding:10px 14px;line-height:1.9}
-.foot small{font-weight:400;color:var(--mut)}
-.tw{overflow-x:auto;border:1px solid var(--line2);border-radius:14px}
-.tw.tall{max-height:70vh;overflow:auto}
-table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
-th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
-th:last-child,td:last-child{border-right:0}
-tbody tr:last-child td{border-bottom:0}
-thead th{background:var(--navy);color:#fff;font-size:13px;font-weight:600;text-align:center;position:sticky;top:0;z-index:2}
-th.ha{background:var(--blue)}th.hb{background:var(--gold)}
-tbody tr:nth-child(even) td{background:#f8f9fc}
-tbody td:first-child{font-weight:700;text-align:center}
-td.best{background:var(--soft)!important;color:var(--gold);font-weight:700}
-td.neg{color:var(--red)}
-td.ctr{text-align:center}
-tr.cur td{background:#fdebc8!important}
-tr.mile td:first-child{box-shadow:inset 3px 0 0 var(--gold2)}
-tr.pick{cursor:pointer}
-tr.pick:hover td{background:#fff8ec}
-.note{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.7}
-label.ck{font-size:13px;display:inline-flex;align-items:center;gap:4px}
-.drop{position:relative;display:block;border:2px dashed var(--gold2);background:var(--soft);border-radius:16px;padding:28px 20px;text-align:center;cursor:pointer;font-weight:600;transition:.15s}
-.drop:hover,.drop.over,.drop:focus-within{background:#fdebc8;transform:translateY(-1px)}
-.drop small{display:block;font-weight:400;color:var(--mut);margin-top:4px}
-.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.pill{font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;background:#f8f9fc;border:1px solid var(--line);color:var(--navy)}
-.pill.src{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
-.warn{font-size:13px;color:#9a3412;background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:10px 12px;margin-top:10px;line-height:1.7}
-.calc{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.9}
-.calc summary{cursor:pointer;font-weight:600;color:var(--mut)}
-.disc{font-size:12px;color:var(--mut);line-height:1.7;padding:4px 8px 8px}
-#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 22px;border-radius:16px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 8px 24px rgba(20,26,46,.3);white-space:pre-line;max-width:92vw;line-height:1.7}
-#toast.on{opacity:1;transform:translateX(-50%)}
-@media(max-width:600px){
-  header{padding:18px 18px 92px}
-  header h1{font-size:28px;letter-spacing:1px}
-  .eyebrow{font-size:10.5px;letter-spacing:4px}
-  header p{font-size:14px}
-  .lang button{padding:6px 14px;font-size:13px}
-  section{padding:18px;border-radius:18px}
-  th,td{padding:8px 9px;font-size:13px}
-  .bars{grid-template-columns:1fr}
-  .hintk{display:none}
-}
-@media print{
-  header::before,header::after,#toast,.modebar,.drop{display:none!important}
-  header{padding:16px;background:#141a2e}
-  section{box-shadow:none;break-inside:avoid}
-  .tw.tall{max-height:none}
-}
-</style>
-</head>
-<body>
-<header><div class="hd">
-  <div class="top">
-    <div class="lang noi18n" id="langSeg">
-      <button type="button" data-lang="tc" class="on">繁體</button>
-      <button type="button" data-lang="sc">简体</button>
+  main{max-width:1120px;margin:-64px auto 0;padding:0 14px 48px;position:relative;z-index:2}
+  section{background:#fff;border:1px solid #e6e9f2;border-radius:22px;padding:26px;margin-bottom:20px;box-shadow:0 1px 2px rgba(20,26,46,.04),0 12px 32px rgba(20,26,46,.08)}
+  h2{margin:0 0 18px;font-size:19px;font-weight:800;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  h2 i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#eeae48,#b9742a);color:#fff;font-size:16px;font-weight:800;flex:none;box-shadow:0 6px 14px rgba(196,127,34,.35)}
+  h2 small{font-weight:400;color:var(--mut);font-size:12.5px}
+  .hide{display:none!important}
+  input[type=text],input[type=number],select{border:1px solid var(--line2);border-radius:11px;padding:8px 10px;font-size:14px;font-family:inherit;background:#fff;color:var(--navy);outline:none;transition:.15s}
+  input:focus,select:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(232,163,61,.22)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .fd{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#f8f9fc}
+  .fd label{display:block;font-size:12px;color:var(--mut);margin-bottom:6px}
+  .fd input{width:100%;font-size:17px;font-weight:700}
+  .fd .hint{font-size:12px;color:var(--teal);margin-top:6px;min-height:18px}
+  .modebar{position:sticky;top:8px;z-index:30;margin-bottom:20px}
+  .tabs{display:flex;background:#fff;border:1px solid var(--line);border-radius:16px;padding:5px;box-shadow:0 8px 24px rgba(20,26,46,.14)}
+  .tabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:12px;font-size:15px;font-weight:700;color:var(--mut);cursor:pointer;font-family:inherit;transition:.15s}
+  .tabs button.on{background:linear-gradient(135deg,#0c1322,#2a3252);color:var(--gold2);box-shadow:0 4px 12px rgba(20,26,46,.28)}
+  .sel{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .sel b{font-size:28px}
+  .sel span{font-size:18px;color:var(--gold);font-weight:700}
+  input[type=range]{width:100%;accent-color:var(--gold2);margin:8px 0}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+  .chips button,.btn{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;color:var(--navy);font-family:inherit;transition:.15s}
+  .chips button:hover,.btn:hover{border-color:var(--gold2);color:var(--gold)}
+  .chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  #cols button.on,#xcols button.on,#xsheets button.on{background:var(--gold2);border-color:var(--gold2);color:#1a1f33;font-weight:700}
+  .btn.pri{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
+  .btn.pri:hover{color:#fff;background:var(--navy2)}
+  .btn.gold{background:linear-gradient(135deg,#eeae48,#d18a2a);color:#1a1f33;border-color:transparent;font-weight:700;padding:11px 24px;font-size:15px;border-radius:12px;box-shadow:0 6px 16px rgba(196,127,34,.35)}
+  .btn.gold:hover{color:#1a1f33;filter:brightness(1.06)}
+  .step{border:1px solid var(--line);border-radius:16px;padding:14px 16px 4px;margin-bottom:12px;background:#f8f9fc}
+  .sl{font-size:14px;font-weight:700;margin-bottom:10px}
+  .sl small{font-weight:400;color:var(--mut)}
+  .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px}
+  .pn{border:1px solid var(--line);border-radius:16px;padding:14px;background:#f8f9fc}
+  .pn.A{border-top:4px solid var(--blue)}
+  .pn.B{border-top:4px solid var(--gold2)}
+  .ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .ph small{color:var(--mut);font-size:13px}
+  .tag{display:inline-block;min-width:64px;text-align:center;padding:4px 12px;border-radius:999px;color:#fff;font-weight:700;font-size:12px}
+  .tag.A{background:var(--blue)}.tag.B{background:var(--gold)}.tag.E{background:var(--mut)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+  .tile{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+  .tile small{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}
+  .tile b{font-size:17px}
+  .tile.hi{background:linear-gradient(135deg,#fff8ec,#fdebc8);border-color:#f3cf8a}
+  .tile.hi b{color:var(--gold)}
+  .foot{font-size:14px;font-weight:600;background:var(--soft);border:1px solid #f3cf8a;border-radius:12px;padding:10px 14px;line-height:1.9}
+  .foot small{font-weight:400;color:var(--mut)}
+  .tw{overflow-x:auto;border:1px solid var(--line2);border-radius:14px}
+  .tw.tall{max-height:70vh;overflow:auto}
+  table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+  th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+  th:last-child,td:last-child{border-right:0}
+  tbody tr:last-child td{border-bottom:0}
+  thead th{background:var(--navy);color:#fff;font-size:13px;font-weight:600;text-align:center;position:sticky;top:0;z-index:2}
+  th.ha{background:var(--blue)}th.hb{background:var(--gold)}
+  tbody tr:nth-child(even) td{background:#f8f9fc}
+  tbody td:first-child{font-weight:700;text-align:center}
+  td.best{background:var(--soft)!important;color:var(--gold);font-weight:700}
+  td.neg{color:var(--red)}
+  td.ctr{text-align:center}
+  tr.cur td{background:#fdebc8!important}
+  tr.pick{cursor:pointer}
+  tr.pick:hover td{background:#fff8ec}
+  .note{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.7}
+  label.ck{font-size:13px;display:inline-flex;align-items:center;gap:4px}
+  .drop{display:block;border:2px dashed var(--gold2);background:var(--soft);border-radius:16px;padding:28px 20px;text-align:center;cursor:pointer;font-weight:600;transition:.15s}
+  .drop:hover,.drop.over{background:#fdebc8;transform:translateY(-1px)}
+  .drop small{display:block;font-weight:400;color:var(--mut);margin-top:4px}
+  .drop input{display:none}
+  .calc{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.9}
+  .calc summary{cursor:pointer;font-weight:600;color:var(--mut)}
+  #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 22px;border-radius:16px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 8px 24px rgba(20,26,46,.3);white-space:pre-line;max-width:92vw;line-height:1.7}
+  #toast.on{opacity:1;transform:translateX(-50%)}
+  @media(max-width:600px){
+    header{padding:18px 18px 92px}
+    header h1{font-size:28px;letter-spacing:1px}
+    .eyebrow{font-size:10.5px;letter-spacing:4px}
+    header p{font-size:14px}
+    .lang button{padding:6px 14px;font-size:13px}
+    section{padding:18px;border-radius:18px}th,td{padding:8px 9px;font-size:13px}
+  }
+  </style>
+  </head>
+  <body>
+  <header><div class="hd">
+    <div class="top">
+      <div class="lang noi18n" id="langSeg">
+        <button data-lang="tc" class="on">繁體</button>
+        <button data-lang="sc">简体</button>
+      </div>
     </div>
-  </div>
-  <div class="eyebrow noi18n">PROPOSAL RETURN COMPARISON</div>
-  <h1>整付 vs 5年繳預繳 <em>回報對比</em></h1>
-  <p><span id="subProd" class="noi18n">環宇盈活儲蓄保險計劃</span>｜輸入扣除優惠後的實付金額，按建議書原數比較「不提取」及「提取」兩種情況的單利與 IRR。</p>
-</div></header>
-<main>
+    <div class="eyebrow noi18n">PROPOSAL RETURN COMPARISON</div>
+    <h1>整付 vs 5年繳預繳 <em>回報對比</em></h1>
+    <p>環宇盈活儲蓄保險計劃｜輸入扣除優惠後的實付金額，按建議書原數比較「不提取」及「提取」兩種情況的單利與 IRR。</p>
+  </div></header>
+  <main>
 
-<section id="s1">
-  <h2><i>1</i>實付金額 <small>扣除優惠後、於第 0 年一次過付出的金額（<span id="curLab" class="noi18n">美元</span>）</small></h2>
-  <div class="fg">
-    <div class="fd"><label>名義總保費</label><input type="number" id="nominal" inputmode="numeric" min="0" step="1" value="150000" autocomplete="off"><div class="hint">兩個方案共用，只用於計算優惠幅度</div></div>
-    <div class="fd"><label><span class="tag A">整付</span>　優惠後實付</label><input type="number" id="paidA" inputmode="numeric" min="0" step="1" value="145561" autocomplete="off"><div class="hint" id="discA"></div><div class="mini" title="實付佔名義總保費"><i id="barA"></i></div></div>
-    <div class="fd"><label><span class="tag B">5年繳預繳</span>　優惠後一次過實付</label><input type="number" id="paidB" inputmode="numeric" min="0" step="1" value="121077" autocomplete="off"><div class="hint" id="discB"></div><div class="mini b" title="實付佔名義總保費"><i id="barB"></i></div></div>
-    <div class="fd"><label>貨幣</label>
-      <select id="cur">
-        <option value="USD" selected>美元</option>
-        <option value="HKD">港元</option>
-        <option value="CNY">人民幣</option>
-      </select>
-      <div class="hint">只作標示，不會換算</div>
+  <section>
+    <h2><i>1</i>實付金額 <small>扣除優惠後、於第 0 年一次過付出的金額（美元）</small></h2>
+    <div class="fg">
+      <div class="fd"><label>名義總保費</label><input type="number" id="nominal" value="150000"><div class="hint"></div></div>
+      <div class="fd"><label><span class="tag A">整付</span>　優惠後實付</label><input type="number" id="paidA" value="145561"><div class="hint" id="discA"></div></div>
+      <div class="fd"><label><span class="tag B">5年繳預繳</span>　優惠後一次過實付</label><input type="number" id="paidB" value="121077"><div class="hint" id="discB"></div></div>
     </div>
-  </div>
-  <div class="foot" id="cheap" style="margin-top:12px"></div>
-</section>
+  </section>
 
-<section id="s2">
-  <h2><i>2</i>匯入建議書 <small>繁體或簡體均可；自動分辨「不提取」與「提取」、整付與 5 年繳</small></h2>
-  <label class="drop" id="drop">📄 點此選擇或拖放建議書 PDF<small>可選多份；匯入的數據會取代該方案同一情景的內置數據。請用文字型 PDF（掃描圖片無法讀取）。</small><input type="file" id="pdf" accept="application/pdf" multiple></label>
-  <div class="pills" id="pills"></div>
-  <div class="warn hide" id="sparse"></div>
-  <div class="row" style="margin-top:12px">
-    <label>產品名稱 <input type="text" id="prod" maxlength="60" value="環宇盈活儲蓄保險計劃" style="min-width:220px"></label>
-    <label>投保年齡 <input type="number" id="age0" min="0" max="100" step="1" value="7" style="width:88px"></label>
-    <button type="button" class="btn" id="reset">恢復內置數據</button>
-  </div>
-  <div class="note">所有 PDF 解讀及計算都在瀏覽器內完成，不會上傳至伺服器。自動識別適用於欄位排列與「環宇盈活」說明表相近的文字型建議書。</div>
-</section>
+  <section>
+    <h2><i>2</i>匯入建議書 <small>繁體或簡體均可；自動分辨「不提取」與「提取」、整付與 5 年繳</small></h2>
+    <label class="drop" id="drop">📄 點此選擇或拖放建議書 PDF<small>可選多份；匯入的數據會取代該方案同一情景的內置數據</small><input type="file" id="pdf" accept="application/pdf" multiple></label>
+  </section>
 
-<div class="modebar"><div class="stickycard">
-  <div class="jump" id="jump">
-    <button type="button" data-go="s1">1 實付</button>
-    <button type="button" data-go="s2">2 匯入</button>
-    <button type="button" data-go="s3">3 對比</button>
-    <button type="button" data-go="s4">4 逐年</button>
-    <button type="button" data-go="s5">5 匯出</button>
-    <span class="hintk">按鍵 1–5 跳轉 · ← → 轉換年度</span>
-  </div>
-  <div class="tabs"><button type="button" id="mN">不提取</button><button type="button" id="mW" class="on">提取</button></div>
-</div></div>
+  <div class="modebar"><div class="tabs"><button id="mN">不提取</button><button id="mW" class="on">提取</button></div></div>
 
-<section id="s3">
-  <h2><i>3</i>所選年度對比</h2>
-  <div class="sel"><b id="yr"></b><span id="ag"></span></div>
-  <input type="range" id="sl" min="0" max="0" value="0" aria-label="保單年度">
-  <div class="miles" id="miles"></div>
-  <div class="note" style="margin-top:0">回本＝總回報達實付；雙倍、三倍、十倍＝總回報達實付的 2、3、10 倍。點擊可跳到該年度。左側金線的表格列亦為達標年度。</div>
-  <div class="chips" id="chips"></div>
-  <div class="duo" id="duo"></div>
-  <div class="bars" id="bars"></div>
-  <div class="foot" id="verdict"></div>
-  <div class="row" style="margin-top:12px;font-size:13px">
-    <span>重點保單年度</span>
-    <input type="text" id="ms" value="5,10,15,20,25,30,40,50,58,60,70,80,93" style="flex:1;min-width:200px">
-    <button type="button" class="btn" id="copyV">複製結論</button>
-  </div>
-</section>
+  <section>
+    <h2><i>3</i>所選年度對比</h2>
+    <div class="sel"><b id="yr"></b><span id="ag"></span></div>
+    <input type="range" id="sl" min="0" max="0" value="0">
+    <div class="chips" id="chips"></div>
+    <div class="duo" id="duo"></div>
+    <div class="foot" id="verdict"></div>
+    <div class="row" style="margin-top:12px;font-size:13px"><span>重點保單年度</span><input type="text" id="ms" value="5,10,15,20,25,30,40,50,58,60,70,80,93" style="flex:1;min-width:200px"></div>
+  </section>
 
-<section id="s4">
-  <h2><i>4</i>逐年對比表</h2>
-  <div class="step">
-    <div class="sl">對比哪些事項？<small>（可多選，點擊加入或移出）</small></div>
-    <div class="chips" id="cols"></div>
-  </div>
-  <div class="row" style="margin-bottom:10px">
-    <label class="ck"><input type="checkbox" id="full" checked> 顯示全部年度</label>
-    <button type="button" class="btn" id="colAll">全選事項</button>
-    <button type="button" class="btn" id="colDef">預設事項</button>
-    <button type="button" class="btn pri" id="tbCopy">複製表格</button>
-  </div>
-  <div class="tw tall"><table id="tb"><thead></thead><tbody></tbody></table></div>
-  <div class="note">★ 及金色底為該年度回報倍數／單利／IRR 較高的方案（金額類事項因兩方案本金不同，不作標示）；「—」＝該年度沒有建議書數字，或回報無法穩定求解。點擊任何一行可選擇該年度。<br>「同本金下 5年繳總回報」＝假設把與整付相同的金額全部投入 5 年繳預繳方案（按比例放大），顯示「退保價值＋累計提取」。</div>
-</section>
+  <section>
+    <h2><i>4</i>逐年對比表</h2>
+    <div class="step">
+      <div class="sl">對比哪些事項？<small>（可多選，點擊加入或移出）</small></div>
+      <div class="chips" id="cols"></div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <label class="ck"><input type="checkbox" id="full" checked> 顯示全部年度</label>
+      <button class="btn" id="colAll">全選事項</button>
+      <button class="btn" id="colDef">預設事項</button>
+      <button class="btn pri" id="tbCopy">複製表格</button>
+    </div>
+    <div class="tw tall"><table id="tb"><thead></thead><tbody></tbody></table></div>
+    <div class="note">★ 及金色底為該年度回報倍數／單利／IRR 較高的方案（金額類事項因兩方案本金不同，不作標示）；「—」＝該年度沒有建議書數字；點擊任何一行可選擇該年度。<br>「同本金下 5年繳總回報」＝假設把與整付相同的金額全部投入 5 年繳預繳方案（按比例放大），顯示「退保價值＋累計提取」。</div>
+  </section>
 
-<section id="s5">
-  <h2><i>5</i>匯出 Excel <small>給客戶看的對比報告；語言與右上角所選的繁體／簡體一致</small></h2>
-  <div class="step">
-    <div class="sl">匯出哪些分頁？<small>（可多選）</small></div>
-    <div class="chips" id="xsheets"></div>
-  </div>
-  <div class="step">
-    <div class="sl">匯出哪些事項？<small>（可多選，點擊加入或移出；摘要及逐年對比分頁均會跟隨）</small></div>
-    <div class="chips" id="xcols"></div>
-  </div>
-  <div class="row" style="margin-bottom:12px">
-    <button type="button" class="btn" id="xAll">全選事項</button>
-    <button type="button" class="btn" id="xDef">預設事項</button>
-    <button type="button" class="btn" id="xSame">跟隨第 4 部分的選擇</button>
-  </div>
-  <div class="row">
-    <span style="font-size:13px">客戶名稱（可不填）</span>
-    <input type="text" id="client" maxlength="40" placeholder="例如：陳先生" style="flex:1;min-width:180px">
-    <button type="button" class="btn gold" id="xl">⬇ 匯出 Excel</button>
-  </div>
-  <div class="note"><b>摘要</b>分頁包含實付金額、「不提取」及「提取」的重點年度對比、達標年度和結論；重點年度跟隨第 3 部分，實付金額跟隨第 1 部分。<br>「累計提取」及「總回報」只會在「提取」情景的表格出現（不提取時總回報等於退保價值）。</div>
-</section>
+  <section>
+    <h2><i>5</i>匯出 Excel <small>給客戶看的對比報告；語言與右上角所選的繁體／簡體一致</small></h2>
+    <div class="step">
+      <div class="sl">匯出哪些分頁？<small>（可多選）</small></div>
+      <div class="chips" id="xsheets"></div>
+    </div>
+    <div class="step">
+      <div class="sl">匯出哪些事項？<small>（可多選，點擊加入或移出；摘要及逐年對比分頁均會跟隨）</small></div>
+      <div class="chips" id="xcols"></div>
+    </div>
+    <div class="row" style="margin-bottom:12px">
+      <button class="btn" id="xAll">全選事項</button>
+      <button class="btn" id="xDef">預設事項</button>
+      <button class="btn" id="xSame">跟隨第 4 部分的選擇</button>
+    </div>
+    <div class="row">
+      <span style="font-size:13px">客戶名稱（可不填）</span>
+      <input type="text" id="client" placeholder="例如：陳先生" style="flex:1;min-width:180px">
+      <button class="btn gold" id="xl">⬇ 匯出 Excel</button>
+    </div>
+    <div class="note"><b>摘要</b>分頁包含實付金額、「不提取」及「提取」的重點年度對比和結論；重點年度跟隨第 3 部分的「重點保單年度」，實付金額跟隨第 1 部分。<br>「累計提取」及「總回報」只會在「提取」情景的表格出現（不提取時總回報等於退保價值）。</div>
+  </section>
 
-<section><details class="calc"><summary>計算方法（點擊展開）</summary><div>
-  • 總回報 ＝ 該年退保價值 ＋ 累計已提取金額<br>
-  • 淨賺 ＝ 總回報 − 實付保費<br>
-  • 回報倍數 ＝ 淨賺 ÷ 實付保費<br>
-  • 單利（年化）＝ 回報倍數 ÷ 年數<br>
-  • IRR 複利：第 0 年一次過付出實付保費；提取情景下按建議書每年末收取提取金額；於該年末退保取回退保價值。用二分法求令淨現值為 0 的年回報率；若找不到根，顯示「—」。第 1 年用精確公式。<br>
-  • 5 年繳預繳方案首 1–4 年的退保價值未包括尚未動用的預繳保費餘額<br>
-  • 全部為建議書「現時預計情景」數字，紅利屬非保證，實際金額可能較高或較低
-</div></details></section>
-<p class="disc" id="disc">本工具只供參考。非保證金額按建議書現時假設計算，實際金額可能較高或較低，一切以保單契約及建議書為準。5 年繳預繳方案首 1–4 年的退保價值未包括尚未動用的預繳保費餘額。</p>
-</main>
-<div id="toast"></div>
+  <section><details class="calc"><summary>計算方法（點擊展開）</summary><div>
+    • 總回報 ＝ 該年退保價值 ＋ 累計已提取金額<br>
+    • 淨賺 ＝ 總回報 − 實付保費<br>
+    • 回報倍數 ＝ 淨賺 ÷ 實付保費<br>
+    • 單利（年化）＝ 回報倍數 ÷ 年數<br>
+    • IRR 複利：第 0 年一次過付出實付保費；提取情景下按建議書每年末收取提取金額；於該年末退保取回退保價值，求令淨現值為 0 的年回報率<br>
+    • 5 年繳預繳方案首 1–4 年的退保價值未包括尚未動用的預繳保費餘額<br>
+    • 全部為建議書「現時預計情景」數字，紅利屬非保證，實際金額可能較高或較低
+  </div></details></section>
+  </main>
+  <div id="toast"></div>
 
-<script>
-const AN=[84471,85326,91438,126804,166931,184944,197079,210652,228504,246221,
-  262708,280242,298801,319191,341620,366415,393661,423678,455190,487171,
-  526983,565139,606643,652056,701246,754887,809354,865994,929364,992158,
-  1056648,1125330,1198477,1276378,1359342,1447700,1541800,1642017,1748748,1862417,
-  1983474,2112400,2249706,2395937,2551673,2717531,2894171,3082292,3282641,3496013,
-  3723254,3965265,4223008,4497503,4789841,5101181,5432757,5785887,6161969,6562497,
-  6989060,7443349,7927166,8442432,8991190,9575618,10198033,10860905,11566864,12318710,
-  13119426,13972189,14880381,15847606,16877701,17974751,19143110,20387412,21712594,23123913,
-  24626967,26227720,27932522,29748136,31681764,33741079,35934249,38269976,40757524,43406763,
-  46228203,49233036,52433183];
-const AW=[84471,85326,91438,126804,166931,184944,197079,210652,228504,246221,
-  249708,253547,257531,262249,267771,274246,281352,289333,297316,304640,
-  315932,325171,335377,346768,359168,372832,385875,398971,414205,429512,
-  443300,457980,473576,490045,507611,526165,545857,566705,588795,614051,
-  640984,669630,700091,732651,767194,804044,843233,885024,929505,976886,
-  1027361,1081084,1138266,1199201,1264105,1333177,1406785,1485180,1568685,1657564,
-  1752275,1853056,1960472,2074798,2196567,2326267,2464386,2611509,2768103,2934958,
-  3112595,3301826,3503378,3717941,3946549,4189919,4449099,4725216,5019219,5746983,
-  6245959,6792924,7392822,8050971,8773503,9566988,10438842,11286849,12007495,12774982,
-  13592356,14462859,15389945];
-const BW=[31,31,15083,37649,70256,131460,151008,174181,186085,196717,
-  197938,199207,200756,202874,204908,208095,211545,217894,222104,225581,
-  233711,241833,251129,258040,265571,273498,281628,287758,293597,305371,
-  311737,318375,325693,333413,341598,350302,359482,369280,379562,391832,
-  404811,418757,433478,449262,466077,483971,502990,523312,546479,569394,
-  593697,619632,647245,676709,708007,741375,776922,814816,855109,898030,
-  943749,992495,1044354,1099583,1158472,1221138,1287872,1358966,1434635,1515297,
-  1601184,1692620,1790073,1893799,2004274,2121978,2247288,2380804,2522914,2792315,
-  3031201,3293399,3581339,3897755,4245580,4628168,5049191,5512651,6023149,6585743,
-  7206109,7890404,8645644];
-const BN0={15:278269,20:404826,25:614944,30:878217,40:1648535,50:3094528,58:5121430,
-  60:5808854,68:9613629,70:10904019,73:13171505,78:18046104,80:20468342,90:38421893,93:46411711};
+  <script>
+  /* ===== 內置數據（建議書原數）===== */
+  const AN=[84471,85326,91438,126804,166931,184944,197079,210652,228504,246221,
+    262708,280242,298801,319191,341620,366415,393661,423678,455190,487171,
+    526983,565139,606643,652056,701246,754887,809354,865994,929364,992158,
+    1056648,1125330,1198477,1276378,1359342,1447700,1541800,1642017,1748748,1862417,
+    1983474,2112400,2249706,2395937,2551673,2717531,2894171,3082292,3282641,3496013,
+    3723254,3965265,4223008,4497503,4789841,5101181,5432757,5785887,6161969,6562497,
+    6989060,7443349,7927166,8442432,8991190,9575618,10198033,10860905,11566864,12318710,
+    13119426,13972189,14880381,15847606,16877701,17974751,19143110,20387412,21712594,23123913,
+    24626967,26227720,27932522,29748136,31681764,33741079,35934249,38269976,40757524,43406763,
+    46228203,49233036,52433183];
+  const AW=[84471,85326,91438,126804,166931,184944,197079,210652,228504,246221,
+    249708,253547,257531,262249,267771,274246,281352,289333,297316,304640,
+    315932,325171,335377,346768,359168,372832,385875,398971,414205,429512,
+    443300,457980,473576,490045,507611,526165,545857,566705,588795,614051,
+    640984,669630,700091,732651,767194,804044,843233,885024,929505,976886,
+    1027361,1081084,1138266,1199201,1264105,1333177,1406785,1485180,1568685,1657564,
+    1752275,1853056,1960472,2074798,2196567,2326267,2464386,2611509,2768103,2934958,
+    3112595,3301826,3503378,3717941,3946549,4189919,4449099,4725216,5019219,5746983,
+    6245959,6792924,7392822,8050971,8773503,9566988,10438842,11286849,12007495,12774982,
+    13592356,14462859,15389945];
+  const BW=[31,31,15083,37649,70256,131460,151008,174181,186085,196717,
+    197938,199207,200756,202874,204908,208095,211545,217894,222104,225581,
+    233711,241833,251129,258040,265571,273498,281628,287758,293597,305371,
+    311737,318375,325693,333413,341598,350302,359482,369280,379562,391832,
+    404811,418757,433478,449262,466077,483971,502990,523312,546479,569394,
+    593697,619632,647245,676709,708007,741375,776922,814816,855109,898030,
+    943749,992495,1044354,1099583,1158472,1221138,1287872,1358966,1434635,1515297,
+    1601184,1692620,1790073,1893799,2004274,2121978,2247288,2380804,2522914,2792315,
+    3031201,3293399,3581339,3897755,4245580,4628168,5049191,5512651,6023149,6585743,
+    7206109,7890404,8645644];
+  const BN0={15:278269,20:404826,25:614944,30:878217,40:1648535,50:3094528,58:5121430,
+    60:5808854,68:9613629,70:10904019,73:13171505,78:18046104,80:20468342,90:38421893,93:46411711};
 
-function builtin(){
-  const d={A:{n:{},w:{},wd:{}},B:{n:{},w:{},wd:{}}};
-  AN.forEach((v,i)=>d.A.n[i+1]=v);
-  AW.forEach((v,i)=>{d.A.w[i+1]=v;d.A.wd[i+1]=i+1>=11?13000:0;});
-  BW.forEach((v,i)=>{d.B.w[i+1]=v;d.B.wd[i+1]=i+1>=11?13000:0;});
-  for(let n=1;n<=10;n++)d.B.n[n]=BW[n-1];
-  Object.assign(d.B.n,BN0);
-  return d;
-}
-const KEY='aiaCompareData_v1',AKEY='aiaCompareAge_v1',LKEY='aiaCompareLang_v1',MKEY='aiaCompareMeta_v1',SKEY='aiaCompareSrc_v1';
-const DISC='本工具只供參考。非保證金額按建議書現時假設計算，實際金額可能較高或較低，一切以保單契約及建議書為準。';
-const CURN={USD:'美元',HKD:'港元',CNY:'人民幣'};
-function load(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
-function loadAge(){try{const s=localStorage.getItem(AKEY);return s==null||isNaN(+s)?7:+s;}catch(e){return 7;}}
-function loadMeta(){try{return JSON.parse(localStorage.getItem(MKEY))||{};}catch(e){return {};}}
-let D=load()||builtin(),AGE=loadAge(),mode='w',sel=30,R=[],lang='tc';
-let SRC=localStorage.getItem(SKEY);
-if(SRC!=='pdf'&&SRC!=='builtin'){
-  const saved=load();
-  SRC=saved&&JSON.stringify(saved)!==JSON.stringify(builtin())?'pdf':'builtin';
-}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D));localStorage.setItem(AKEY,String(AGE));localStorage.setItem(SKEY,SRC);}catch(e){}}
-function saveMeta(){try{localStorage.setItem(MKEY,JSON.stringify({prod:$('prod').value.trim(),cur:$('cur').value}));}catch(e){}}
+  function builtin(){
+    const d={A:{n:{},w:{},wd:{}},B:{n:{},w:{},wd:{}}};
+    AN.forEach((v,i)=>d.A.n[i+1]=v);
+    AW.forEach((v,i)=>{d.A.w[i+1]=v;d.A.wd[i+1]=i+1>=11?13000:0;});
+    BW.forEach((v,i)=>{d.B.w[i+1]=v;d.B.wd[i+1]=i+1>=11?13000:0;});
+    for(let n=1;n<=10;n++)d.B.n[n]=BW[n-1];
+    Object.assign(d.B.n,BN0);
+    return d;
+  }
+  const KEY='aiaCompareData_v1',AKEY='aiaCompareAge_v1',LKEY='aiaCompareLang_v1';
+  function load(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
+  function loadAge(){try{const s=localStorage.getItem(AKEY);return s==null||isNaN(+s)?7:+s;}catch(e){return 7;}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(D));localStorage.setItem(AKEY,String(AGE));}catch(e){}}
+  /* AGE：投保年齡（預設 7 歲；匯入建議書後自動按建議書更新）*/
+  let D=load()||builtin(),AGE=loadAge(),mode='w',sel=30,R=[],lang='tc';
 
-const $=id=>document.getElementById(id);
-const BASE_TITLE='整付 vs 5年繳預繳 回報對比';
-const PROD0='環宇盈活儲蓄保險計劃';
+  const $=id=>document.getElementById(id);
+  const BASE_TITLE='整付 vs 5年繳預繳 回報對比';
 
-const PHRASES=[['檔案','文件'],['匯出','导出'],['匯入','导入'],['網絡','网络'],['元件','组件'],['重新整理','刷新'],
-  ['預設','默认'],['分頁','工作表'],['一次過','一次性'],['列印','打印'],['儲存','保存']];
-const T2S={};
-('費费 資资 計计 報报 載载 單单 議议 書书 選选 動动 寫写 總总 價价 現现 過过 輸输 點点 擊击 處处 擇择 檔档 將将 會会 裝装 內内 傳传 匯汇 滙汇 '+
- '時时 對对 贈赠 沒没 紅红 實实 請请 證证 預预 從从 複复 製制 後后 貼贴 貸贷 銀银 數数 續续 額额 無无 優优 槓杠 桿杆 較较 細细 還还 餘余 淨净 '+
- '開开 欄栏 於于 該该 戶户 覽览 顯显 確确 認认 儲储 為为 說说 與与 責责 聲声 償偿 當当 瀏浏 檢检 網网 絡络 連连 線线 試试 屬属 掃扫 圖图 讀读 '+
- '個个 設设 貨货 幣币 換换 經经 齡龄 標标 碼码 護护 敗败 際际 約约 間间 須须 佔占 綠绿 項项 風风 險险 並并 隨随 場场 減减 虧亏 損损 僅仅 繳缴 '+
- '條条 調调 擔担 準准 參参 構构 產产 錯错 誤误 體体 簡简 頁页 種种 兩两 發发 應应 據据 歲岁 觀观 樂乐 驟骤 豐丰 東东 亞亚 華华 僑侨 創创 興兴 '+
- '國国 農农 業业 眾众 財财 務务 聯联 導导 轉转 語语 稱称 記记 結结 訂订 長长 門门 見见 馬马 萬万 億亿 雙双 幾几 樣样 這这 來来 別别 讓让 買买 '+
- '賣卖 關关 閉闭 問问 題题 視视 劃划 壽寿 終终 誠诚 衛卫 環环 義义 類类 給给 陳陈 論论 賺赚 斷断 識识 節节 變变 獲获 達达 邊边 麼么 號号 層层 '+
- '鍵键 級级 顏颜 範范 圍围 錄录 輯辑 黃黄 張张 劉刘 楊杨 趙赵 吳吴 鄭郑 馮冯 許许 鄧邓 葉叶 蘇苏 盧卢 蔣蒋 譚谭 羅罗 謝谢 鍾钟 龍龙 '+
- '歐欧 鄺邝 賴赖 溫温 廖廖 顧顾 嚴严 齊齐 龐庞 韓韩 蕭萧 麥麦 鄒邹 賀贺 喬乔 竇窦 鄔邬 閻阎 駱骆 錢钱 孫孙 倫伦 偉伟 傑杰 麗丽 鳳凤 況况').split(' ').forEach(p=>{T2S[p[0]]=p[1];});
-const toSC=s=>{PHRASES.forEach(p=>{s=s.split(p[0]).join(p[1]);});let o='';for(const ch of s)o+=T2S[ch]||ch;return o;};
-const loc=s=>lang==='sc'&&typeof s==='string'?toSC(s):s;
+  /* ===== 繁簡轉換（先換用語，再逐字轉換）===== */
+  const PHRASES=[['檔案','文件'],['匯出','导出'],['匯入','导入'],['網絡','网络'],['元件','组件'],['重新整理','刷新'],
+    ['預設','默认'],['分頁','工作表'],['一次過','一次性'],['列印','打印'],['儲存','保存']];
+  const T2S={};
+  ('費费 資资 計计 報报 載载 單单 議议 書书 選选 動动 寫写 總总 價价 現现 過过 輸输 點点 擊击 處处 擇择 檔档 將将 會会 裝装 內内 傳传 匯汇 滙汇 '+
+   '時时 對对 贈赠 沒没 紅红 實实 請请 證证 預预 從从 複复 製制 後后 貼贴 貸贷 銀银 數数 續续 額额 無无 優优 槓杠 桿杆 較较 細细 還还 餘余 淨净 '+
+   '開开 欄栏 於于 該该 戶户 覽览 顯显 確确 認认 儲储 為为 說说 與与 責责 聲声 償偿 當当 瀏浏 檢检 網网 絡络 連连 線线 試试 屬属 掃扫 圖图 讀读 '+
+   '個个 設设 貨货 幣币 換换 經经 齡龄 標标 碼码 護护 敗败 際际 約约 間间 須须 佔占 綠绿 項项 風风 險险 並并 隨随 場场 減减 虧亏 損损 僅仅 繳缴 '+
+   '條条 調调 擔担 準准 參参 構构 產产 錯错 誤误 體体 簡简 頁页 種种 兩两 發发 應应 據据 歲岁 觀观 樂乐 驟骤 豐丰 東东 亞亚 華华 僑侨 創创 興兴 '+
+   '國国 農农 業业 眾众 財财 務务 聯联 導导 轉转 語语 稱称 記记 結结 訂订 長长 門门 見见 馬马 萬万 億亿 雙双 幾几 樣样 這这 來来 別别 讓让 買买 '+
+   '賣卖 關关 閉闭 問问 題题 視视 劃划 壽寿 終终 誠诚 衛卫 環环 義义 類类 給给 陳陈 論论 賺赚 斷断 識识 節节 變变 獲获 達达 邊边 麼么 號号 層层 '+
+   '鍵键 級级 顏颜 範范 圍围 錄录 輯辑 黃黄 張张 劉刘 楊杨 趙赵 吳吴 鄭郑 馮冯 許许 鄧邓 葉叶 蘇苏 盧卢 蔣蒋 譚谭 羅罗 謝谢 鍾钟 龍龙 '+
+   '歐欧 鄺邝 賴赖 溫温 廖廖 顧顾 嚴严 齊齐 龐庞 韓韩 蕭萧 麥麦 鄒邹 賀贺 喬乔 竇窦 鄔邬 閻阎 駱骆 錢钱 孫孙 倫伦 偉伟 傑杰 麗丽 鳳凤').split(' ').forEach(p=>{T2S[p[0]]=p[1];});
+  const toSC=s=>{PHRASES.forEach(p=>{s=s.split(p[0]).join(p[1]);});let o='';for(const ch of s)o+=T2S[ch]||ch;return o;};
+  const loc=s=>lang==='sc'&&typeof s==='string'?toSC(s):s;
 
-function locText(n){
-  const p=n.parentElement;
-  if(!p||p.closest('script,style,.noi18n'))return;
-  if(lang==='sc'){
-    if(n._sc!==n.nodeValue){n._tc=n.nodeValue;n._sc=toSC(n._tc);if(n._sc!==n._tc)n.nodeValue=n._sc;}
-  }else if(n._tc!=null&&n.nodeValue===n._sc){n.nodeValue=n._tc;}
-}
-function localize(root){
-  if(!root)return;
-  if(root.nodeType===3){locText(root);return;}
-  if(root.nodeType!==1)return;
-  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[];
-  while(w.nextNode())list.push(w.currentNode);
-  list.forEach(locText);
-  const phs=[...root.querySelectorAll('[placeholder]')];
-  if(root.hasAttribute&&root.hasAttribute('placeholder'))phs.push(root);
-  phs.forEach(el=>{
-    if(el.dataset.ph==null)el.dataset.ph=el.getAttribute('placeholder');
-    el.setAttribute('placeholder',loc(el.dataset.ph));
+  function locText(n){
+    const p=n.parentElement;
+    if(!p||p.closest('script,style,.noi18n'))return;
+    if(lang==='sc'){
+      if(n._sc!==n.nodeValue){n._tc=n.nodeValue;n._sc=toSC(n._tc);if(n._sc!==n._tc)n.nodeValue=n._sc;}
+    }else if(n._tc!=null&&n.nodeValue===n._sc){n.nodeValue=n._tc;}
+  }
+  function localize(root){
+    if(root.nodeType===3){locText(root);return;}
+    if(root.nodeType!==1)return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[];
+    while(w.nextNode())list.push(w.currentNode);
+    list.forEach(locText);
+    const phs=[...root.querySelectorAll('[placeholder]')];
+    if(root.hasAttribute('placeholder'))phs.push(root);
+    phs.forEach(el=>{
+      if(el.dataset.ph==null)el.dataset.ph=el.getAttribute('placeholder');
+      el.setAttribute('placeholder',loc(el.dataset.ph));
+    });
+  }
+  /* 自動轉換其後動態產生的文字（表格、提示等）*/
+  const mo=new MutationObserver(ms=>{
+    if(lang!=='sc')return;
+    mo.disconnect();
+    ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.isConnected)localize(n);}));
+    watch();
   });
-}
-const mo=new MutationObserver(ms=>{
-  if(lang!=='sc')return;
-  mo.disconnect();
-  ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.isConnected)localize(n);}));
-  watch();
-});
-const watch=()=>mo.observe(document.body,{childList:true,subtree:true});
-function refreshI18n(node){
-  if(lang!=='sc')return;
-  mo.disconnect();
-  localize(node||document.body);
-  watch();
-}
-function curName(){return CURN[$('cur').value]||'美元';}
-function syncChrome(){
-  $('subProd').textContent=loc(($('prod').value||'').trim()||'儲蓄保險計劃');
-  $('curLab').textContent=loc(curName());
-  $('sl').setAttribute('aria-label',loc('保單年度'));
-}
-function setLang(l){
-  lang=l==='sc'?'sc':'tc';
-  mo.disconnect();
-  document.documentElement.lang=lang==='sc'?'zh-Hans':'zh-HK';
-  [...$('langSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
-  localize(document.body);
-  syncChrome();
-  document.title=loc(BASE_TITLE);
-  try{localStorage.setItem(LKEY,lang);}catch(e){}
-  watch();
-}
+  const watch=()=>mo.observe(document.body,{childList:true,subtree:true});
+  function setLang(l){
+    lang=l==='sc'?'sc':'tc';
+    mo.disconnect();
+    document.documentElement.lang=lang==='sc'?'zh-Hans':'zh-HK';
+    [...$('langSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+    localize(document.body);
+    document.title=loc(BASE_TITLE);
+    try{localStorage.setItem(LKEY,lang);}catch(e){}
+    watch();
+  }
 
-const fmt=n=>n==null||!isFinite(n)?'—':Math.round(n).toLocaleString('en-US');
-const pct=x=>x==null||!isFinite(x)?'—':(x*100).toFixed(2)+'%';
-const mul=x=>x==null||!isFinite(x)?'—':x.toFixed(2)+' 倍';
-const NAME={A:'整付',B:'5年繳'};
-function toast(t,ms){
-  const e=$('toast');
-  e.textContent=t;
-  refreshI18n(e);
-  e.classList.add('on');
-  clearTimeout(toast.t);
-  toast.t=setTimeout(()=>e.classList.remove('on'),ms||1600);
-}
-function tile(l,v,hi){return `<div class="tile${hi?' hi':''}"><small>${l}</small><b>${v==null?'—':v}</b></div>`;}
-function cov(map){
-  const ks=Object.keys(map||{}).map(Number).filter(n=>Number.isInteger(n)&&map[n]!=null).sort((a,b)=>a-b);
-  if(!ks.length)return '沒有數據';
-  return ks.length+' 個年度（第 '+ks[0]+'–'+ks[ks.length-1]+' 年）';
-}
+  const fmt=n=>n==null?'—':Math.round(n).toLocaleString('en-US');
+  const pct=x=>x==null||!isFinite(x)?'—':(x*100).toFixed(2)+'%';
+  const mul=x=>x==null||!isFinite(x)?'—':x.toFixed(2)+' 倍';
+  const NAME={A:'整付',B:'5年繳'};
+  function toast(t,ms){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),ms||1600);}
 
-const MET=[
-  {k:'cum',n:'累計提取',w:1,one:r=>r.a!=null?r.cA:r.cB,f:fmt},
-  {k:'sv',n:'退保價值',A:r=>r.a,B:r=>r.b,f:fmt},
-  {k:'tot',n:'總回報',A:r=>r.tA,B:r=>r.tB,f:fmt},
-  {k:'net',n:'淨賺',A:r=>r.nA,B:r=>r.nB,f:fmt},
-  {k:'mult',n:'回報倍數',A:r=>r.mA,B:r=>r.mB,f:mul,best:1,eps:0.005},
-  {k:'simple',n:'單利',A:r=>r.sA,B:r=>r.sB,f:pct,best:1,eps:0.00005},
-  {k:'irr',n:'IRR 複利',A:r=>r.iA,B:r=>r.iB,f:pct,best:1,eps:0.00005},
-  {k:'winS',n:'單利較高',win:['sA','sB']},
-  {k:'winI',n:'IRR 較高',win:['iA','iB']},
-  {k:'scaled',n:'同本金下 5年繳總回報',one:r=>r.scaled,f:fmt}
-];
-const KDEF=['cum','sv','simple','irr','winS','winI'];
-let K=KDEF.slice();
+  /* ===== 第 4 部分可選擇的對比事項 ===== */
+  const MET=[
+    {k:'cum',n:'累計提取',w:1,one:r=>r.a!=null?r.cA:r.cB,f:fmt},
+    {k:'sv',n:'退保價值',A:r=>r.a,B:r=>r.b,f:fmt},
+    {k:'tot',n:'總回報',A:r=>r.tA,B:r=>r.tB,f:fmt},
+    {k:'net',n:'淨賺',A:r=>r.nA,B:r=>r.nB,f:fmt},
+    {k:'mult',n:'回報倍數',A:r=>r.mA,B:r=>r.mB,f:mul,best:1,eps:0.005},
+    {k:'simple',n:'單利',A:r=>r.sA,B:r=>r.sB,f:pct,best:1,eps:0.00005},
+    {k:'irr',n:'IRR 複利',A:r=>r.iA,B:r=>r.iB,f:pct,best:1,eps:0.00005},
+    {k:'winS',n:'單利較高',win:['sA','sB']},
+    {k:'winI',n:'IRR 較高',win:['iA','iB']},
+    {k:'scaled',n:'同本金下 5年繳總回報',one:r=>r.scaled,f:fmt}
+  ];
+  const KDEF=['cum','sv','simple','irr','winS','winI'];
+  let K=KDEF.slice();
 
-const XSH=[{k:'sum',n:'摘要'},{k:'n',n:'不提取逐年對比'},{k:'w',n:'提取逐年對比'}];
-const XDEF=['cum','sv','net','simple','irr','winS','winI'];
-let XK=XDEF.slice(),XS=XSH.map(s=>s.k);
-function drawX(){
-  $('xsheets').innerHTML=XSH.map(s=>{const on=XS.includes(s.k);return `<button type="button" data-k="${s.k}" class="${on?'on':''}">${on?'✓ ':''}${s.n}</button>`;}).join('');
-  $('xcols').innerHTML=MET.map(m=>{const on=XK.includes(m.k);return `<button type="button" data-k="${m.k}" class="${on?'on':''}">${on?'✓ ':''}${m.n}</button>`;}).join('');
-  refreshI18n($('s5'));
-}
+  /* ===== 第 5 部分：匯出 Excel 的分頁及事項選擇 ===== */
+  const XSH=[{k:'sum',n:'摘要'},{k:'n',n:'不提取逐年對比'},{k:'w',n:'提取逐年對比'}];
+  const XDEF=['cum','sv','net','simple','irr','winS','winI'];
+  let XK=XDEF.slice(),XS=XSH.map(s=>s.k);
+  function drawX(){
+    $('xsheets').innerHTML=XSH.map(s=>{const on=XS.includes(s.k);return`<button data-k="${s.k}" class="${on?'on':''}">${on?'✓ ':''}${s.n}</button>`;}).join('');
+    $('xcols').innerHTML=MET.map(m=>{const on=XK.includes(m.k);return`<button data-k="${m.k}" class="${on?'on':''}">${on?'✓ ':''}${m.n}</button>`;}).join('');
+  }
 
-function scanNums(nums){
-  const out=[];let i=0;
-  const near=(a,b)=>Math.abs(a-b)<=2;
-  const base=t=>Number.isInteger(t[1])&&t[1]>=1&&t[1]<=130&&t[0]-t[1]>=0&&t[0]-t[1]<=80&&t[2]>=100;
-  while(i<nums.length){
-    const t=nums.slice(i,i+12);
-    if(t.length===12&&base(t)&&near(t[3]+t[4]+t[5],t[6])&&near(t[3]+t[8]+t[9],t[10])&&t[11]>=t[10]){
-      out.push({k:'n',age:t[0],yr:t[1],prem:t[2],v:t[6]});i+=12;continue;
+  /* ===== 建議書識別 ===== */
+  function scanNums(nums){
+    const out=[];let i=0;
+    const near=(a,b)=>Math.abs(a-b)<=2;
+    const base=t=>Number.isInteger(t[1])&&t[1]>=1&&t[1]<=130&&t[0]-t[1]>=0&&t[0]-t[1]<=80&&t[2]>=100;
+    while(i<nums.length){
+      const t=nums.slice(i,i+12);
+      if(t.length===12&&base(t)&&near(t[3]+t[4]+t[5],t[6])&&near(t[3]+t[8]+t[9],t[10])&&t[11]>=t[10]){
+        out.push({k:'n',age:t[0],yr:t[1],prem:t[2],v:t[6]});i+=12;continue;
+      }
+      if(t.length>=9&&base(t)&&near(t[5]+t[6]+t[7],t[8])){
+        out.push({k:'w',age:t[0],yr:t[1],prem:t[2],wd:t[3],v:t[8]});i+=9;continue;
+      }
+      i++;
     }
-    if(t.length>=9&&base(t)&&near(t[5]+t[6]+t[7],t[8])){
-      out.push({k:'w',age:t[0],yr:t[1],prem:t[2],wd:t[3],v:t[8]});i+=9;continue;
+    return out;
+  }
+  function analyse(pages){
+    const rows=[];let all='';
+    pages.forEach(txt=>{
+      const flat=txt.replace(/\s+/g,'');all+=flat;
+      const cjk=/[\u4e00-\u9fff]/.test(flat);
+      if(cjk&&/(悲觀|悲观|樂觀|乐观)情景/.test(flat))return;
+      const okW=!cjk||/提取[後后]之退保[發发][還还]金[額额]/.test(flat);
+      const nums=(txt.match(/\d[\d,]*/g)||[]).map(s=>+s.replace(/,/g,''));
+      scanNums(nums).forEach(r=>{if(r.k==='n'||okW)rows.push(r);});
+    });
+    if(!rows.length)return{ok:false,msg:'找不到符合格式的表格行。'};
+    let plan=null,how='';
+    const p1=rows.find(r=>r.yr===1),p2=rows.find(r=>r.yr===2&&(!p1||r.k===p1.k));
+    if(p1&&p2){plan=p2.prem>p1.prem*1.5?'B':'A';how='按首兩年繳付保費判斷';}
+    else{
+      const a=(all.match(/整付保[費费]/g)||[]).length,b=(all.match(/\d年[繳缴][費费]/g)||[]).length;
+      if(a||b){plan=a>=b?'A':'B';how='按文件名稱判斷';}
     }
-    i++;
+    if(!plan)return{ok:false,msg:'未能判斷是整付還是 5 年繳。'};
+    const nw={n:{},w:{},wd:{}};let conflict=0,age0=null;
+    rows.forEach(r=>{
+      const m=nw[r.k];
+      if(m[r.yr]!=null){if(m[r.yr]!==r.v)conflict++;return;}
+      m[r.yr]=r.v;if(r.k==='w')nw.wd[r.yr]=r.wd;
+      if(age0==null)age0=r.age-r.yr;
+    });
+    const cn=Object.keys(nw.n).length,cw=Object.keys(nw.w).length;
+    if(cn)D[plan].n=nw.n;
+    if(cw){D[plan].w=nw.w;D[plan].wd=nw.wd;}
+    if(age0!=null)AGE=age0;
+    save();
+    return{ok:true,msg:`${NAME[plan]}（${how}）：不提取 ${cn} 年、提取 ${cw} 年`+(conflict?`；有 ${conflict} 行與先前識別的數字不同，已保留先出現的數字，請核對`:'')};
   }
-  return out;
-}
-function analyse(pages){
-  const rows=[];let all='';
-  pages.forEach(txt=>{
-    const flat=txt.replace(/\s+/g,'');all+=flat;
-    const cjk=/[\u4e00-\u9fff]/.test(flat);
-    if(cjk&&/(悲觀|悲观|樂觀|乐观)情景/.test(flat))return;
-    const okW=!cjk||/提取[後后]之退保[發发][還还]金[額额]/.test(flat);
-    const nums=(txt.match(/\d[\d,]*/g)||[]).map(s=>+s.replace(/,/g,''));
-    scanNums(nums).forEach(r=>{if(r.k==='n'||okW)rows.push(r);});
-  });
-  if(!rows.length)return {ok:false,msg:'找不到符合格式的表格行。請確認是文字型建議書，而非掃描圖片。'};
-  let plan=null,how='';
-  const p1=rows.find(r=>r.yr===1),p2=rows.find(r=>r.yr===2&&(!p1||r.k===p1.k));
-  if(p1&&p2){plan=p2.prem>p1.prem*1.5?'B':'A';how='按首兩年繳付保費判斷';}
-  else{
-    const a=(all.match(/整付保[費费]/g)||[]).length,b=(all.match(/\d年[繳缴][費费]/g)||[]).length;
-    if(a||b){plan=a>=b?'A':'B';how='按文件名稱判斷';}
+  async function readPdf(file){
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer(),cMapUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/',cMapPacked:true}).promise;
+    const pages=[];
+    for(let p=1;p<=pdf.numPages;p++){
+      const tc=await(await pdf.getPage(p)).getTextContent();
+      const items=tc.items.filter(i=>i.str&&i.str.trim()).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5]}));
+      items.sort((a,b)=>b.y-a.y||a.x-b.x);
+      const lines=[];let cur=null;
+      items.forEach(it=>{if(!cur||Math.abs(cur.y-it.y)>3){cur={y:it.y,a:[]};lines.push(cur);}cur.a.push(it);});
+      pages.push(lines.map(l=>l.a.sort((a,b)=>a.x-b.x).map(i=>i.s).join(' ')).join('\n'));
+    }
+    return pages;
   }
-  if(!plan)return {ok:false,msg:'未能判斷是整付還是 5 年繳。'};
-  const nw={n:{},w:{},wd:{}};let conflict=0,age0=null;
-  rows.forEach(r=>{
-    const m=nw[r.k];
-    if(m[r.yr]!=null){if(m[r.yr]!==r.v)conflict++;return;}
-    m[r.yr]=r.v;if(r.k==='w')nw.wd[r.yr]=r.wd;
-    if(age0==null)age0=r.age-r.yr;
-  });
-  const cn=Object.keys(nw.n).length,cw=Object.keys(nw.w).length;
-  if(cn)D[plan].n=nw.n;
-  if(cw){D[plan].w=nw.w;D[plan].wd=nw.wd;}
-  if(age0!=null&&age0>=0&&age0<=100)AGE=age0;
-  SRC='pdf';
-  save();
-  const spot=[];
-  if(nw.n[10]!=null)spot.push('不提取第10年 '+fmt(nw.n[10]));
-  if(nw.w[30]!=null)spot.push('提取第30年 '+fmt(nw.w[30]));
-  return {ok:true,msg:`${NAME[plan]}（${how}）：不提取 ${cn} 年、提取 ${cw} 年`+(age0!=null?`｜投保年齡 ${AGE} 歲`:'')+(spot.length?'｜請核對 '+spot.join('、'):'')+(conflict?`；有 ${conflict} 行與先前識別的數字不同，已保留先出現的數字，請核對`:'')};
-}
-async function readPdf(file){
-  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
-  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer(),cMapUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/',cMapPacked:true}).promise;
-  const pages=[];
-  for(let p=1;p<=pdf.numPages;p++){
-    const tc=await (await pdf.getPage(p)).getTextContent();
-    const items=tc.items.filter(i=>i.str&&i.str.trim()).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5]}));
-    items.sort((a,b)=>b.y-a.y||a.x-b.x);
-    const lines=[];let cur=null;
-    items.forEach(it=>{if(!cur||Math.abs(cur.y-it.y)>3){cur={y:it.y,a:[]};lines.push(cur);}cur.a.push(it);});
-    pages.push(lines.map(l=>l.a.sort((a,b)=>a.x-b.x).map(i=>i.s).join(' ')).join('\n'));
+  async function handle(files){
+    const msgs=[];toast('讀取中，請稍候…',60000);
+    for(const f of files){
+      try{
+        if(typeof pdfjsLib==='undefined')throw new Error('PDF 元件未能載入');
+        const r=analyse(await readPdf(f));
+        msgs.push((r.ok?'✅ ':'⚠️ ')+f.name+'：'+r.msg);
+      }catch(err){msgs.push('⚠️ '+f.name+'：讀取失敗（'+err.message+'）');}
+    }
+    toast(msgs.join('\n')||'沒有選擇檔案。',6000);
+    render();
   }
-  return pages;
-}
-async function handle(files){
-  const msgs=[];toast('讀取中，請稍候…',60000);
-  for(const f of files){
-    try{
-      if(typeof pdfjsLib==='undefined')throw new Error('PDF 元件未能載入');
-      const r=analyse(await readPdf(f));
-      msgs.push((r.ok?'✅ ':'⚠️ ')+f.name+'：'+r.msg);
-    }catch(err){msgs.push('⚠️ '+f.name+'：讀取失敗（'+err.message+'）');}
-  }
-  toast(msgs.join('\n')||'沒有選擇檔案。',8000);
-  render();
-}
 
-function irr(paid,n,sv,wd){
-  if(!(paid>0)||sv==null||!(n>0))return null;
-  if(n===1){
-    const inn=sv+((wd&&wd[1])||0);
-    return inn/paid-1;
+  /* ===== 計算 ===== */
+  function irr(paid,n,sv,wd){
+    const npv=r=>{
+      let v=-paid+sv/Math.pow(1+r,n);
+      if(wd)for(let t=1;t<=n;t++)if(wd[t])v+=wd[t]/Math.pow(1+r,t);
+      return v;
+    };
+    let lo=-0.99,hi=1;
+    for(let i=0;i<80;i++){const m=(lo+hi)/2;if(npv(m)>0)lo=m;else hi=m;}
+    return(lo+hi)/2;
   }
-  const cf=[-paid];
-  for(let t=1;t<=n;t++){
-    let v=wd&&wd[t]?wd[t]:0;
-    if(t===n)v+=sv;
-    cf.push(v);
+  /* md：'n' 不提取／'w' 提取；不指定時用目前選中的情景 */
+  function calc(pA,pB,md){
+    md=md||mode;
+    const A=D.A[md],B=D.B[md],wdA=md==='w'?D.A.wd:null,wdB=md==='w'?D.B.wd:null;
+    const ys=[...new Set([...Object.keys(A),...Object.keys(B)].map(Number))].sort((a,b)=>a-b);
+    const rows=[];let cA=0,cB=0,yi=0;
+    const maxY=ys.length?ys[ys.length-1]:0;
+    for(let n=1;n<=maxY;n++){
+      if(wdA)cA+=wdA[n]||0;
+      if(wdB)cB+=wdB[n]||0;
+      if(ys[yi]!==n)continue;yi++;
+      const a=A[n],b=B[n];
+      rows.push({n,a,b,cA,cB,
+        tA:a==null?null:a+cA,tB:b==null?null:b+cB,
+        nA:a==null?null:a+cA-pA,nB:b==null?null:b+cB-pB,
+        mA:a==null?null:(a+cA-pA)/pA,mB:b==null?null:(b+cB-pB)/pB,
+        sA:a==null?null:(a+cA-pA)/pA/n,sB:b==null?null:(b+cB-pB)/pB/n,
+        iA:a==null?null:irr(pA,n,a,wdA),iB:b==null?null:irr(pB,n,b,wdB),
+        scaled:b==null?null:(b+cB)*pA/pB});
+    }
+    return rows;
   }
-  const npv=r=>{
-    const base=1+r;
-    if(!(base>0))return NaN;
-    let s=0;
-    for(let t=0;t<cf.length;t++)s+=cf[t]/Math.pow(base,t);
-    return s;
-  };
-  let lo=-0.99,hi=1,flo=npv(lo),fhi=npv(hi),guard=0;
-  while(isFinite(flo)&&isFinite(fhi)&&flo*fhi>0&&hi<5&&guard<20){hi=hi*1.6+0.2;fhi=npv(hi);guard++;}
-  if(!(isFinite(flo)&&isFinite(fhi))||flo*fhi>0)return null;
-  for(let i=0;i<80;i++){
-    const m=(lo+hi)/2,fm=npv(m);
-    if(!isFinite(fm))return null;
-    if(flo*fm<=0){hi=m;fhi=fm;}else{lo=m;flo=fm;}
-  }
-  const r=(lo+hi)/2;
-  return isFinite(r)?r:null;
-}
-function calc(pA,pB,md){
-  if(!(pA>0)||!(pB>0))return [];
-  md=md||mode;
-  const A=D.A[md],B=D.B[md],wdA=md==='w'?D.A.wd:null,wdB=md==='w'?D.B.wd:null;
-  const ys=[...new Set([...Object.keys(A),...Object.keys(B)].map(Number))].sort((a,b)=>a-b);
-  const rows=[];let cA=0,cB=0,yi=0;
-  const maxY=ys.length?ys[ys.length-1]:0;
-  for(let n=1;n<=maxY;n++){
-    if(wdA)cA+=wdA[n]||0;
-    if(wdB)cB+=wdB[n]||0;
-    if(ys[yi]!==n)continue;yi++;
-    const a=A[n],b=B[n];
-    rows.push({n,a,b,cA,cB,
-      tA:a==null?null:a+cA,tB:b==null?null:b+cB,
-      nA:a==null?null:a+cA-pA,nB:b==null?null:b+cB-pB,
-      mA:a==null?null:(a+cA-pA)/pA,mB:b==null?null:(b+cB-pB)/pB,
-      sA:a==null?null:(a+cA-pA)/pA/n,sB:b==null?null:(b+cB-pB)/pB/n,
-      iA:a==null?null:irr(pA,n,a,wdA),iB:b==null?null:irr(pB,n,b,wdB),
-      scaled:b==null?null:(b+cB)*pA/pB});
-  }
-  return rows;
-}
-const plist=s=>[...new Set(String(s||'').split(/[,，、\s]+/).map(Number).filter(v=>Number.isInteger(v)&&v>0))].sort((x,y)=>x-y);
-function mileDefs(rows,side,paid){
-  const tot=side==='A'?r=>r.tA:r=>r.tB;
-  return [[1,'回本'],[2,'雙倍'],[3,'三倍'],[10,'十倍']].map(([m,name])=>{
-    const hit=rows.find(r=>tot(r)!=null&&tot(r)>=paid*m);
-    return {m,name,y:hit?hit.n:null};
-  });
-}
-function cheapText(pA,pB,cur){
-  if(!(pA>0)||!(pB>0))return '';
-  const d=pA-pB;
-  if(Math.abs(d)<1)return '兩個方案實付金額相同。';
-  if(d>0)return `5年繳預繳一次過實付較整付少 ${fmt(d)} ${cur}（少 ${pct(d/pA)}）。`;
-  return `整付實付較 5年繳預繳少 ${fmt(-d)} ${cur}（少 ${pct(-d/pB)}）。`;
-}
-function cmpWord(a,b){
-  if(a==null||b==null||!isFinite(a)||!isFinite(b))return '未能比較';
-  if(Math.abs(a-b)<0.00005)return '兩者相若';
-  return a>b?'整付較高':'5年繳預繳較高';
-}
-function gapText(a,b){
-  if(a==null||b==null||!isFinite(a)||!isFinite(b))return '—';
-  const d=(b-a)*100;
-  if(Math.abs(d)<0.005)return '相若';
-  return (d>0?'5年繳高 ':'整付高 ')+Math.abs(d).toFixed(2)+' 個百分點';
-}
-function moneyLead(scaled,tA){
-  if(scaled==null||tA==null)return '—';
-  const d=scaled-tA;
-  if(Math.abs(d)<1)return '相若';
-  return (d>0?'5年繳高 ':'整付高 ')+fmt(Math.abs(d));
-}
-function relBars(r){
-  const row=(label,a,b,f)=>{
-    if(a==null||b==null||!isFinite(a)||!isFinite(b))return '';
-    const m=Math.max(Math.abs(a),Math.abs(b),1e-9);
-    const crownA=a-b>=0.00005?' 👑':'',crownB=b-a>=0.00005?' 👑':'';
-    return `<div class="barbox"><div class="bh"><span>${label}</span><span>${f(a)} ｜ ${f(b)}</span></div>
-      <div class="track"><span class="nm a">整付${crownA}</span><div class="g"><i class="a" style="width:${Math.abs(a)/m*100}%"></i></div></div>
-      <div class="track"><span class="nm b">5年繳${crownB}</span><div class="g"><i class="b" style="width:${Math.abs(b)/m*100}%"></i></div></div></div>`;
-  };
-  return row('單利',r.sA,r.sB,pct)+row('IRR 複利',r.iA,r.iB,pct);
-}
-function discExtra(){
-  return DISC+(sel<=4?'5 年繳預繳方案首 1–4 年的退保價值未包括尚未動用的預繳保費餘額。':'');
-}
+  const plist=s=>[...new Set(s.split(/[,，、\s]+/).map(Number).filter(v=>Number.isInteger(v)&&v>0))].sort((x,y)=>x-y);
 
-function render(){
-  syncChrome();
-  const age0=AGE,nominal=+$('nominal').value||0,pA=+$('paidA').value,pB=+$('paidB').value,w=mode==='w',cur=curName();
-  const okA=pA>0,okB=pB>0;
-  if(document.activeElement!==$('age0'))$('age0').value=AGE;
-  $('discA').textContent=!okA?'請輸入大於 0 的金額':nominal>0?(pA<=nominal?`優惠約 ${pct(1-pA/nominal)}（節省 ${fmt(nominal-pA)}）`:`高於名義 ${fmt(pA-nominal)}`):'';
-  $('discB').textContent=!okB?'請輸入大於 0 的金額':nominal>0?(pB<=nominal?`優惠約 ${pct(1-pB/nominal)}（節省 ${fmt(nominal-pB)}）`:`高於名義 ${fmt(pB-nominal)}`):'';
-  const ba=$('barA'),bb=$('barB');
-  ba.style.width=(nominal>0&&okA?Math.min(100,pA/nominal*100):0)+'%';
-  bb.style.width=(nominal>0&&okB?Math.min(100,pB/nominal*100):0)+'%';
-  $('cheap').textContent=cheapText(okA?pA:0,okB?pB:0,cur);
-  $('mN').classList.toggle('on',!w);$('mW').classList.toggle('on',w);
-  $('pills').innerHTML=
-    `<span class="pill src">${SRC==='pdf'?'已匯入建議書':'內置建議書'}</span>`+
-    `<span class="pill">整付・不提取 ${cov(D.A.n)}</span>`+
-    `<span class="pill">整付・提取 ${cov(D.A.w)}</span>`+
-    `<span class="pill">5年繳・不提取 ${cov(D.B.n)}</span>`+
-    `<span class="pill">5年繳・提取 ${cov(D.B.w)}</span>`;
-  const bn=Object.keys(D.B.n).length,sp=$('sparse');
-  if(bn<50){sp.classList.remove('hide');sp.textContent='5年繳「不提取」目前只有 '+bn+' 個年度的數字（內置數據本身只含重點年度）。如需完整逐年對比，請匯入該方案的不提取建議書。';}
-  else sp.classList.add('hide');
+  /* ===== 顯示 ===== */
+  function render(){
+    const age0=AGE,nominal=+$('nominal').value||0,pA=+$('paidA').value||1,pB=+$('paidB').value||1,w=mode==='w';
+    $('discA').textContent=nominal?`優惠約 ${pct(1-pA/nominal)}（節省 ${fmt(nominal-pA)}）`:'';
+    $('discB').textContent=nominal?`優惠約 ${pct(1-pB/nominal)}（節省 ${fmt(nominal-pB)}）`:'';
+    $('mN').classList.toggle('on',!w);$('mW').classList.toggle('on',w);
+    R=calc(pA,pB);
+    if(!R.length){$('yr').textContent='沒有數據';$('ag').textContent='';$('chips').innerHTML='';$('duo').innerHTML='';$('verdict').textContent='此情景沒有數據，請匯入建議書。';$('tb').querySelector('tbody').innerHTML='';return;}
+    let i=R.findIndex(r=>r.n>=sel);if(i<0)i=R.length-1;sel=R[i].n;const r=R[i];
+    $('sl').max=R.length-1;$('sl').value=i;
+    $('yr').textContent='保單年度 '+r.n;$('ag').textContent=(r.n+age0)+' 歲';
+    const M=plist($('ms').value);
+    $('chips').innerHTML=R.filter(x=>M.includes(x.n)).map(x=>`<button data-y="${x.n}" class="${x.n===sel?'on':''}">第${x.n}年（${x.n+age0}歲）</button>`).join('');
 
-  if(!okA||!okB){
-    $('yr').textContent='請輸入實付金額';$('ag').textContent='';
-    $('chips').innerHTML='';$('miles').innerHTML='';$('duo').innerHTML='';$('bars').innerHTML='';
-    $('verdict').textContent='請於第 1 部分輸入大於 0 的實付金額。';
-    $('tb').querySelector('thead').innerHTML='';$('tb').querySelector('tbody').innerHTML='';
-    refreshI18n(document.body);return;
-  }
-  R=calc(pA,pB);
-  if(!R.length){
-    $('yr').textContent='沒有數據';$('ag').textContent='';$('chips').innerHTML='';$('miles').innerHTML='';$('duo').innerHTML='';$('bars').innerHTML='';
-    $('verdict').textContent='此情景沒有數據，請匯入建議書。';
-    $('tb').querySelector('tbody').innerHTML='';
-    refreshI18n(document.body);return;
-  }
-  let i=R.findIndex(r=>r.n>=sel);if(i<0)i=R.length-1;sel=R[i].n;const r=R[i];
-  $('sl').max=R.length-1;$('sl').value=i;$('sl').setAttribute('aria-valuetext','第 '+r.n+' 年，'+(r.n+age0)+' 歲');
-  $('yr').textContent='保單年度 '+r.n;$('ag').textContent=(r.n+age0)+' 歲';
-  const M=plist($('ms').value);
-  $('chips').innerHTML=R.filter(x=>M.includes(x.n)).map(x=>`<button type="button" data-y="${x.n}" class="${x.n===sel?'on':''}">第${x.n}年（${x.n+age0}歲）</button>`).join('');
-  $('miles').innerHTML=['A','B'].map(side=>{
-    const items=mileDefs(R,side,side==='A'?pA:pB).map(m=>m.y
-      ? `<button type="button" data-y="${m.y}">${m.name} 第${m.y}年</button>`
-      : `<button type="button" disabled>${m.name} 未達</button>`).join('');
-    return `<div class="mile"><span class="tag ${side}">${side==='A'?'整付':'5年繳'}</span>${items}</div>`;
-  }).join('');
-
-  const beA=R.find(x=>x.a!=null&&x.a+x.cA>=pA),beB=R.find(x=>x.b!=null&&x.b+x.cB>=pB);
-  const crown=(side,a,b)=>a!=null&&b!=null&&Math.abs(a-b)>=0.00005&&((side==='A'&&a>b)||(side==='B'&&b>a));
-  const panel=(k,name,paid,v,c,m,s,ir,be)=>{
-    const cS=crown(k,r.sA,r.sB),cI=crown(k,r.iA,r.iB);
-    return `<div class="pn ${k}"><div class="ph"><span class="tag ${k}">${name}</span><small>實付 ${fmt(paid)}</small></div>`+
+    const beA=R.find(x=>x.a!=null&&x.a+x.cA>=pA),beB=R.find(x=>x.b!=null&&x.b+x.cB>=pB);
+    const T=(l,v,hi)=>`<div class="tile${hi?' hi':''}"><small>${l}</small><b>${v}</b></div>`;
+    const panel=(k,name,paid,v,c,m,s,ir,be)=>`<div class="pn ${k}"><div class="ph"><span class="tag ${k}">${name}</span><small>實付 ${fmt(paid)}</small></div>`+
       (v==null?'<div class="note">此年度沒有建議書數字。</div>':'<div class="tiles">'+
-        tile(w?'提取後退保價值':'退保價值',fmt(v))+(w?tile('累計已提取',fmt(c)):'')+tile('總回報',fmt(v+c))+tile('淨賺',fmt(v+c-paid),1)+
-        tile('回報倍數',mul(m))+tile('單利'+(cS?' 👑':''),pct(s),1)+tile('IRR 複利'+(cI?' 👑':''),pct(ir),1)+tile('回本年度',be?'第 '+be.n+' 年':'未回本')+'</div>')+'</div>';
-  };
-  $('duo').innerHTML=panel('A','整付',pA,r.a,r.cA,r.mA,r.sA,r.iA,beA)+panel('B','5年繳預繳',pB,r.b,r.cB,r.mB,r.sB,r.iB,beB);
-  $('bars').innerHTML=relBars(r);
+        T(w?'提取後退保價值':'退保價值',fmt(v))+(w?T('累計已提取',fmt(c)):'')+T('總回報',fmt(v+c))+T('淨賺',fmt(v+c-paid),1)+
+        T('回報倍數',mul(m))+T('單利',pct(s),1)+T('IRR 複利',pct(ir),1)+T('回本年度',be?'第 '+be.n+' 年':'未回本')+'</div>')+'</div>';
+    $('duo').innerHTML=panel('A','整付',pA,r.a,r.cA,r.mA,r.sA,r.iA,beA)+panel('B','5年繳預繳',pB,r.b,r.cB,r.mB,r.sB,r.iB,beB);
 
-  const both=R.filter(x=>x.iA!=null&&x.iB!=null),ok=x=>x.b+x.cB>=pB;
-  const crossI=both.find(x=>x.iB>x.iA&&ok(x)),crossS=both.find(x=>x.sB>x.sA&&ok(x));
-  let v='';
-  if(r.iA!=null&&r.iB!=null){
-    v=`第 ${r.n} 年（${r.n+age0} 歲）：IRR ${cmpWord(r.iA,r.iB)}，單利 ${cmpWord(r.sA,r.sB)}。`;
-  }else v=`第 ${r.n} 年：其中一個方案沒有建議書數字，未能比較回報率。`;
-  v+=`<div class="tiles" style="margin-top:8px">`+
-    tile('IRR 差距',gapText(r.iA,r.iB),1)+
-    tile('單利差距',gapText(r.sA,r.sB),1)+
-    tile('同本金總回報差額',moneyLead(r.scaled,r.tA),1)+
-    tile('5年繳 IRR 開始超越',crossI?'第 '+crossI.n+' 年':'未出現')+
-    tile('5年繳 單利 開始超越',crossS?'第 '+crossS.n+' 年':'未出現')+
-    tile('IRR 領先年數（5年繳）',both.length?both.filter(x=>x.iB>x.iA).length+'／'+both.length:'—')+
-    tile('單利 領先年數（5年繳）',both.length?both.filter(x=>x.sB>x.sA).length+'／'+both.length:'—')+
-    `</div><small>本金差額：整付多付 ${fmt(pA-pB)} ${cur}。超越年度只計算 5年繳總回報已不少於其實付的年份。紅利非保證。</small>`;
-  $('verdict').innerHTML=v;
-  table();
-  refreshI18n(document.body);
-}
-function drawCols(){
-  const w=mode==='w';
-  $('cols').innerHTML=MET.filter(m=>!m.w||w).map(m=>{const on=K.includes(m.k);return `<button type="button" data-k="${m.k}" class="${on?'on':''}">${on?'✓ ':''}${m.n}</button>`;}).join('');
-}
-function table(){
-  drawCols();
-  if(!R.length)return;
-  const age0=AGE,w=mode==='w',full=$('full').checked,last=R[R.length-1].n;
-  const ms=MET.filter(m=>K.includes(m.k)&&(!m.w||w));
-  const miles=new Set();
-  const pA=+$('paidA').value,pB=+$('paidB').value;
-  if(pA>0&&pB>0){mileDefs(R,'A',pA).forEach(m=>{if(m.y)miles.add(m.y);});mileDefs(R,'B',pB).forEach(m=>{if(m.y)miles.add(m.y);});}
-  let h='<th>年度</th><th>年齡</th>';
-  ms.forEach(m=>{h+=m.A?`<th class="ha">${m.n}<br>整付</th><th class="hb">${m.n}<br>5年繳</th>`:`<th>${m.n}</th>`;});
-  $('tb').querySelector('thead').innerHTML='<tr>'+h+'</tr>';
-  const cell=(x,m,best)=>x==null?'<td>—</td>':`<td class="${best?'best':''}${x<0?' neg':''}">${best?'★ ':''}${m.f(x)}</td>`;
-  $('tb').querySelector('tbody').innerHTML=R.filter(r=>full||r.n<=10||r.n%5===0||r.n===last||r.n===sel).map(r=>{
-    let c=`<td>第 ${r.n} 年</td><td class="ctr">${r.n+age0} 歲</td>`;
-    ms.forEach(m=>{
-      if(m.A){
-        const a=m.A(r),b=m.B(r),ok=m.best&&a!=null&&b!=null&&Math.abs(a-b)>=m.eps;
-        c+=cell(a,m,ok&&a>b)+cell(b,m,ok&&b>a);
-      }else if(m.win){
-        const a=r[m.win[0]],b=r[m.win[1]];
-        c+='<td class="ctr">'+(a==null||b==null?'—':Math.abs(a-b)<0.00005?'<span class="tag E">相若</span>':a>b?'<span class="tag A">整付</span>':'<span class="tag B">5年繳</span>')+'</td>';
-      }else c+=cell(m.one(r),m,false);
+    const both=R.filter(x=>x.iA!=null&&x.iB!=null),ok=x=>x.b+x.cB>=pB;
+    const crossI=both.find(x=>x.iB>x.iA&&ok(x)),crossS=both.find(x=>x.sB>x.sA&&ok(x));
+    const cmp=(a,b)=>Math.abs(a-b)<0.00005?'兩者相若':a>b?'整付較高':'5年繳預繳較高';
+    let v='';
+    if(r.iA!=null&&r.iB!=null){
+      v=`第 ${r.n} 年（${r.n+age0} 歲）<br>`+
+        `IRR 複利：${cmp(r.iA,r.iB)}（整付 ${pct(r.iA)}｜5年繳 ${pct(r.iB)}）<br>`+
+        `單利：${cmp(r.sA,r.sB)}（整付 ${pct(r.sA)}｜5年繳 ${pct(r.sB)}）<br>`+
+        `同本金下 5年繳總回報 ${fmt(r.scaled)}｜整付總回報 ${fmt(r.tA)}<br>`;
+    }else v=`第 ${r.n} 年：其中一個方案沒有建議書數字，未能比較。<br>`;
+    v+=`<small>本金差額：整付多付 ${fmt(pA-pB)}｜5年繳開始超越整付：IRR ${crossI?'第 '+crossI.n+' 年':'未出現'}、單利 ${crossS?'第 '+crossS.n+' 年':'未出現'}｜5年繳較高的年數：IRR ${both.filter(x=>x.iB>x.iA).length}／${both.length}、單利 ${both.filter(x=>x.sB>x.sA).length}／${both.length}</small>`;
+    $('verdict').innerHTML=v;
+
+    table();
+  }
+  function drawCols(){
+    const w=mode==='w';
+    $('cols').innerHTML=MET.filter(m=>!m.w||w).map(m=>{const on=K.includes(m.k);return`<button data-k="${m.k}" class="${on?'on':''}">${on?'✓ ':''}${m.n}</button>`;}).join('');
+  }
+  function table(){
+    drawCols();
+    if(!R.length)return;
+    const age0=AGE,w=mode==='w',full=$('full').checked,last=R[R.length-1].n;
+    const ms=MET.filter(m=>K.includes(m.k)&&(!m.w||w));
+    let h='<th>年度</th><th>年齡</th>';
+    ms.forEach(m=>{h+=m.A?`<th class="ha">${m.n}<br>整付</th><th class="hb">${m.n}<br>5年繳</th>`:`<th>${m.n}</th>`;});
+    $('tb').querySelector('thead').innerHTML='<tr>'+h+'</tr>';
+    const cell=(x,m,best)=>x==null?'<td>—</td>':`<td class="${best?'best':''}${x<0?' neg':''}">${best?'★ ':''}${m.f(x)}</td>`;
+    $('tb').querySelector('tbody').innerHTML=R.filter(r=>full||r.n<=10||r.n%5===0||r.n===last||r.n===sel).map(r=>{
+      let c=`<td>第 ${r.n} 年</td><td class="ctr">${r.n+age0} 歲</td>`;
+      ms.forEach(m=>{
+        if(m.A){
+          const a=m.A(r),b=m.B(r),ok=m.best&&a!=null&&b!=null&&Math.abs(a-b)>=m.eps;
+          c+=cell(a,m,ok&&a>b)+cell(b,m,ok&&b>a);
+        }else if(m.win){
+          const a=r[m.win[0]],b=r[m.win[1]];
+          c+='<td class="ctr">'+(a==null||b==null?'—':Math.abs(a-b)<0.00005?'<span class="tag E">相若</span>':a>b?'<span class="tag A">整付</span>':'<span class="tag B">5年繳</span>')+'</td>';
+        }else c+=cell(m.one(r),m,false);
+      });
+      return`<tr class="pick${r.n===sel?' cur':''}" data-y="${r.n}">${c}</tr>`;
+    }).join('');
+  }
+
+  /* ===== 匯出 Excel（所有文字經 loc() 跟隨目前所選的繁體／簡體）===== */
+  const X={navy:'FF0F172A',gold:'FFB45309',blue:'FF1D4ED8',teal:'FF0F766E',soft:'FFFFFBEB',key:'FFFEF3C7',zeb:'FFF8FAFC',ln:'FFD5DCE6',wh:'FFFFFFFF',mut:'FF64748B'};
+  const GC={S:{d:X.navy,l:'FFE2E8F0'},A:{d:X.blue,l:'FFDBEAFE'},B:{d:X.gold,l:'FFFEF3C7'},C:{d:X.teal,l:'FFCCFBF1'}};
+  const FN='Arial';
+  const fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
+  const bd={style:'thin',color:{argb:X.ln}},BD={top:bd,left:bd,bottom:bd,right:bd};
+  const wbd={style:'medium',color:{argb:X.wh}},WB={left:wbd,right:wbd};
+  const NF={n:'#,##0;[Red]-#,##0',p:'0.00%;[Red]-0.00%',x:'0.00"倍";[Red]-0.00"倍"'};
+  function xInit(ws,title,sub,ncol,tab){
+    for(let i=1;i<=ncol;i++)ws.getColumn(i).width=15;
+    ws.getColumn(1).width=12;ws.getColumn(2).width=9;
+    ws.mergeCells(1,1,1,ncol);let c=ws.getCell(1,1);c.value=loc(title);c.font={name:FN,bold:true,size:18,color:{argb:X.wh}};c.fill=fill(X.navy);c.alignment={vertical:'middle',indent:1};ws.getRow(1).height=38;
+    ws.mergeCells(2,1,2,ncol);c=ws.getCell(2,1);c.value=loc(sub);c.font={name:FN,size:10,bold:true,color:{argb:X.wh}};c.fill=fill(X.gold);c.alignment={vertical:'middle',indent:1};ws.getRow(2).height=22;
+    ws.getRow(3).height=8;
+    ws.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:0.4,right:0.4,top:0.5,bottom:0.5,header:0.2,footer:0.2}};
+    ws.headerFooter.oddFooter=loc('&C第 &P 頁，共 &N 頁');
+    ws.properties.tabColor={argb:tab};
+  }
+  function xCards(ws,r,cards,span){
+    cards.forEach((q,i)=>{const c1=i*span+1,c2=c1+span-1;
+      [0,1,2].forEach(d=>{ws.mergeCells(r+d,c1,r+d,c2);const c=ws.getCell(r+d,c1);c.value=loc(q[d]);c.fill=fill(X.soft);c.border=WB;c.alignment={horizontal:'center',vertical:'middle'};
+        c.font=d===1?{name:FN,bold:true,size:15,color:{argb:q[3]||X.gold}}:{name:FN,size:9,color:{argb:X.mut}};});});
+    ws.getRow(r).height=20;ws.getRow(r+1).height=30;ws.getRow(r+2).height=18;ws.getRow(r+3).height=10;return r+4;
+  }
+  function xCell(c,v,t,st){
+    const bad=v==null||(typeof v==='number'&&!isFinite(v));
+    c.value=bad?'—':loc(v);c.border=BD;
+    if(NF[t]&&!bad)c.numFmt=st.best?'"★ "'+NF[t].split(';')[0]:NF[t];
+    c.alignment={horizontal:bad||t==='c'||t==='w'?'center':'right',vertical:'middle'};
+    let color=X.navy,bold=!!st.bold;
+    if(t==='w'&&!bad){bold=true;color=v==='整付'?X.blue:v==='5年繳'?X.gold:X.mut;}
+    if(st.best){bold=true;color=X.gold;}
+    c.font={name:FN,size:11,bold,color:{argb:color}};
+    const f=st.best?X.key:st.zeb?X.zeb:null;if(f)c.fill=fill(f);
+  }
+  /* 欄位定義；ks：第 5 部分選中的匯出事項 */
+  function xCols(w,ks){
+    const has=k=>ks.includes(k);
+    const c=[{h:'保單年度',t:'c',g:'S',v:r=>'第 '+r.n+' 年',bold:1},{h:'年齡',t:'c',g:'S',v:(r,a)=>(r.n+a)+' 歲'}];
+    if(w&&has('cum'))c.push({h:'累計提取',t:'n',g:'S',v:r=>r.a!=null?r.cA:r.cB});
+    const hi=(x,y)=>x!=null&&y!=null&&x-y>=0.00005;
+    ['A','B'].forEach(g=>{const o=g==='A'?'B':'A',sv=g==='A'?'a':'b';
+      if(has('sv'))c.push({h:w?'提取後\n退保價值':'退保價值',t:'n',g,v:r=>r[sv]});
+      if(w&&has('tot'))c.push({h:'總回報\n（退保＋提取）',t:'n',g,v:r=>r['t'+g]});
+      if(has('net'))c.push({h:'淨賺',t:'n',g,v:r=>r['n'+g]});
+      if(has('mult'))c.push({h:'回報倍數',t:'x',g,v:r=>r['m'+g]});
+      if(has('simple'))c.push({h:'單利',t:'p',g,v:r=>r['s'+g],best:r=>hi(r['s'+g],r['s'+o])});
+      if(has('irr'))c.push({h:'IRR 複利',t:'p',g,v:r=>r['i'+g],best:r=>hi(r['i'+g],r['i'+o])});
     });
-    return `<tr class="pick${r.n===sel?' cur':''}${miles.has(r.n)?' mile':''}" data-y="${r.n}">${c}</tr>`;
-  }).join('');
-  const box=$('tb').closest('.tw'),cur=document.querySelector('#tb tr.cur');
-  if(box&&cur){
-    const br=box.getBoundingClientRect(),rr=cur.getBoundingClientRect();
-    if(rr.top<br.top)box.scrollTop-=br.top-rr.top;
-    else if(rr.bottom>br.bottom)box.scrollTop+=rr.bottom-br.bottom;
+    const win=(x,y)=>x==null||y==null?null:Math.abs(x-y)<0.00005?'相若':x>y?'整付':'5年繳';
+    if(has('winS'))c.push({h:'單利較高',t:'w',g:'C',v:r=>win(r.sA,r.sB)});
+    if(has('winI'))c.push({h:'IRR 較高',t:'w',g:'C',v:r=>win(r.iA,r.iB)});
+    if(has('scaled'))c.push({h:'同本金下\n5年繳總回報',t:'n',g:'C',v:r=>r.scaled});
+    return c;
   }
-}
-
-const X={navy:'FF0F172A',gold:'FFB45309',blue:'FF1D4ED8',teal:'FF0F766E',soft:'FFFFFBEB',key:'FFFEF3C7',zeb:'FFF8FAFC',ln:'FFD5DCE6',wh:'FFFFFFFF',mut:'FF64748B'};
-const GC={S:{d:X.navy,l:'FFE2E8F0'},A:{d:X.blue,l:'FFDBEAFE'},B:{d:X.gold,l:'FFFEF3C7'},C:{d:X.teal,l:'FFCCFBF1'}};
-const FN='Microsoft JhengHei';
-const fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
-const bd={style:'thin',color:{argb:X.ln}},BD={top:bd,left:bd,bottom:bd,right:bd};
-const wbd={style:'medium',color:{argb:X.wh}},WB={left:wbd,right:wbd};
-const NF={n:'#,##0;[Red]-#,##0',p:'0.00%;[Red]-0.00%',x:'0.00"倍";[Red]-0.00"倍"'};
-function xInit(ws,title,sub,ncol,tab){
-  for(let i=1;i<=ncol;i++)ws.getColumn(i).width=15;
-  ws.getColumn(1).width=14;ws.getColumn(2).width=10;
-  ws.mergeCells(1,1,1,ncol);let c=ws.getCell(1,1);c.value=loc(title);c.font={name:FN,bold:true,size:18,color:{argb:X.wh}};c.fill=fill(X.navy);c.alignment={vertical:'middle',indent:1};ws.getRow(1).height=38;
-  ws.mergeCells(2,1,2,ncol);c=ws.getCell(2,1);c.value=loc(sub);c.font={name:FN,size:10,bold:true,color:{argb:X.wh}};c.fill=fill(X.gold);c.alignment={vertical:'middle',indent:1,wrapText:true};ws.getRow(2).height=22;
-  ws.getRow(3).height=8;
-  ws.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:0.4,right:0.4,top:0.5,bottom:0.5,header:0.2,footer:0.2}};
-  ws.headerFooter.oddFooter=loc('&C第 &P 頁，共 &N 頁');
-  ws.properties.tabColor={argb:tab};
-}
-function xCards(ws,r,cards,span){
-  cards.forEach((q,i)=>{const c1=i*span+1,c2=c1+span-1;
-    [0,1,2].forEach(d=>{ws.mergeCells(r+d,c1,r+d,c2);const c=ws.getCell(r+d,c1);c.value=loc(q[d]);c.fill=fill(X.soft);c.border=WB;c.alignment={horizontal:'center',vertical:'middle',wrapText:true};
-      c.font=d===1?{name:FN,bold:true,size:15,color:{argb:q[3]||X.gold}}:{name:FN,size:9,color:{argb:X.mut}};});});
-  ws.getRow(r).height=20;ws.getRow(r+1).height=30;ws.getRow(r+2).height=18;ws.getRow(r+3).height=10;return r+4;
-}
-function xCell(c,v,t,st){
-  const bad=v==null||(typeof v==='number'&&!isFinite(v));
-  c.value=bad?'—':loc(v);c.border=BD;
-  if(NF[t]&&!bad)c.numFmt=st.best?'"★ "'+NF[t].split(';')[0]:NF[t];
-  c.alignment={horizontal:bad||t==='c'||t==='w'?'center':'right',vertical:'middle'};
-  let color=X.navy,bold=!!st.bold;
-  if(t==='w'&&!bad){bold=true;color=v==='整付'?X.blue:v==='5年繳'?X.gold:X.mut;}
-  if(st.best){bold=true;color=X.gold;}
-  c.font={name:FN,size:11,bold,color:{argb:color}};
-  const f=st.best?X.key:st.zeb?X.zeb:null;if(f)c.fill=fill(f);
-}
-function xCols(w,ks){
-  const has=k=>ks.includes(k);
-  const c=[{h:'保單年度',t:'c',g:'S',v:r=>'第 '+r.n+' 年',bold:1},{h:'年齡',t:'c',g:'S',v:(r,a)=>(r.n+a)+' 歲'}];
-  if(w&&has('cum'))c.push({h:'累計提取',t:'n',g:'S',v:r=>r.a!=null?r.cA:r.cB});
-  const hi=(x,y)=>x!=null&&y!=null&&x-y>=0.00005;
-  ['A','B'].forEach(g=>{const o=g==='A'?'B':'A',sv=g==='A'?'a':'b';
-    if(has('sv'))c.push({h:w?'提取後\n退保價值':'退保價值',t:'n',g,v:r=>r[sv]});
-    if(w&&has('tot'))c.push({h:'總回報\n（退保＋提取）',t:'n',g,v:r=>r['t'+g]});
-    if(has('net'))c.push({h:'淨賺',t:'n',g,v:r=>r['n'+g]});
-    if(has('mult'))c.push({h:'回報倍數',t:'x',g,v:r=>r['m'+g]});
-    if(has('simple'))c.push({h:'單利',t:'p',g,v:r=>r['s'+g],best:r=>hi(r['s'+g],r['s'+o])});
-    if(has('irr'))c.push({h:'IRR 複利',t:'p',g,v:r=>r['i'+g],best:r=>hi(r['i'+g],r['i'+o])});
-  });
-  const win=(x,y)=>x==null||y==null?null:Math.abs(x-y)<0.00005?'相若':x>y?'整付':'5年繳';
-  if(has('winS'))c.push({h:'單利較高',t:'w',g:'C',v:r=>win(r.sA,r.sB)});
-  if(has('winI'))c.push({h:'IRR 較高',t:'w',g:'C',v:r=>win(r.iA,r.iB)});
-  if(has('scaled'))c.push({h:'同本金下\n5年繳總回報',t:'n',g:'C',v:r=>r.scaled,w:18});
-  return c;
-}
-function xTable(ws,r,cols,rows,age0,GN,title){
-  const n=cols.length;
-  if(title){ws.mergeCells(r,1,r,n);const c=ws.getCell(r,1);c.value=loc(title);c.font={name:FN,bold:true,size:13,color:{argb:X.navy}};c.alignment={vertical:'middle'};c.border={bottom:{style:'medium',color:{argb:X.gold}}};ws.getRow(r).height=28;r++;}
-  for(let i=0;i<n;){
-    let j=i;while(j+1<n&&cols[j+1].g===cols[i].g)j++;
-    if(j>i)ws.mergeCells(r,i+1,r,j+1);
-    const c=ws.getCell(r,i+1);c.value=loc(GN[cols[i].g]);c.font={name:FN,bold:true,size:11,color:{argb:X.wh}};c.fill=fill(GC[cols[i].g].d);c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border=WB;
-    i=j+1;
+  function xTable(ws,r,cols,rows,age0,GN,title){
+    const n=cols.length;
+    if(title){ws.mergeCells(r,1,r,n);const c=ws.getCell(r,1);c.value=loc(title);c.font={name:FN,bold:true,size:13,color:{argb:X.navy}};c.alignment={vertical:'middle'};c.border={bottom:{style:'medium',color:{argb:X.gold}}};ws.getRow(r).height=28;r++;}
+    for(let i=0;i<n;){
+      let j=i;while(j+1<n&&cols[j+1].g===cols[i].g)j++;
+      if(j>i)ws.mergeCells(r,i+1,r,j+1);
+      const c=ws.getCell(r,i+1);c.value=loc(GN[cols[i].g]);c.font={name:FN,bold:true,size:11,color:{argb:X.wh}};c.fill=fill(GC[cols[i].g].d);c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border=WB;
+      i=j+1;
+    }
+    ws.getRow(r).height=24;r++;
+    cols.forEach((q,i)=>{const c=ws.getCell(r,i+1);c.value=loc(q.h);c.fill=fill(GC[q.g].l);c.font={name:FN,bold:true,size:10,color:{argb:X.navy}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border=BD;});
+    ws.getRow(r).height=34;const hr=r;r++;
+    rows.forEach((d,k)=>{
+      cols.forEach((q,i)=>xCell(ws.getCell(r,i+1),q.v(d,age0),q.t,{best:q.best&&q.best(d),zeb:k%2,bold:q.bold}));
+      ws.getRow(r).height=22;r++;});
+    return{next:r+1,hr};
   }
-  ws.getRow(r).height=24;r++;
-  cols.forEach((q,i)=>{const c=ws.getCell(r,i+1);c.value=loc(q.h);c.fill=fill(GC[q.g].l);c.font={name:FN,bold:true,size:10,color:{argb:X.navy}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border=BD;if(q.w)ws.getColumn(i+1).width=q.w;});
-  ws.getRow(r).height=34;const hr=r;r++;
-  rows.forEach((d,k)=>{
-    cols.forEach((q,i)=>xCell(ws.getCell(r,i+1),q.v(d,age0),q.t,{best:q.best&&q.best(d),zeb:k%2,bold:q.bold}));
-    ws.getRow(r).height=22;r++;});
-  return {next:r+1,hr};
-}
-function xBar(ws,r,ncol,t){ws.mergeCells(r,1,r,ncol);const c=ws.getCell(r,1);c.value=loc(t);c.font={name:FN,bold:true,size:11,color:{argb:X.navy}};c.fill=fill(X.key);c.alignment={vertical:'middle',indent:1,wrapText:true};ws.getRow(r).height=32;return r+1;}
-function xNote(ws,r,ncol,t){ws.mergeCells(r,1,r,ncol);const c=ws.getCell(r,1);c.value=loc(t);c.font={name:FN,size:9,color:{argb:X.mut}};c.alignment={wrapText:true,vertical:'middle'};ws.getRow(r).height=18;return r+1;}
-function mileLine(rows,paid,label,side){
-  const parts=mileDefs(rows,side,paid).map(m=>m.name+' '+(m.y?'第 '+m.y+' 年':'未達'));
-  return label+'：'+parts.join('｜');
-}
-function xConcl(rows,pA,pB,age0,w){
-  const both=rows.filter(x=>x.iA!=null&&x.iB!=null),lines=[];
-  if(both.length){
+  function xBar(ws,r,ncol,t){ws.mergeCells(r,1,r,ncol);const c=ws.getCell(r,1);c.value=loc(t);c.font={name:FN,bold:true,size:11,color:{argb:X.navy}};c.fill=fill(X.key);c.alignment={vertical:'middle',indent:1,wrapText:true};ws.getRow(r).height=30;return r+1;}
+  function xNote(ws,r,ncol,t){ws.mergeCells(r,1,r,ncol);const c=ws.getCell(r,1);c.value=loc(t);c.font={name:FN,size:9,color:{argb:X.mut}};c.alignment={wrapText:true,vertical:'middle'};ws.getRow(r).height=18;return r+1;}
+  /* 每個情景的結論句子 */
+  function xConcl(rows,pB,age0,w){
+    const both=rows.filter(x=>x.iA!=null&&x.iB!=null);if(!both.length)return[];
     const ok=x=>x.b+x.cB>=pB,cI=both.find(x=>x.iB>x.iA&&ok(x)),cS=both.find(x=>x.sB>x.sA&&ok(x)),L=both[both.length-1];
-    lines.push(`5年繳預繳首次高於整付的年度：IRR ${cI?'第 '+cI.n+' 年':'未出現'}、單利 ${cS?'第 '+cS.n+' 年':'未出現'}｜兩方案均有數字的 ${both.length} 個年度中，5年繳 IRR 較高 ${both.filter(x=>x.iB>x.iA).length} 個、單利較高 ${both.filter(x=>x.sB>x.sA).length} 個`);
-    lines.push(`第 ${L.n} 年（${L.n+age0} 歲）：整付${w?'總回報':'退保價值'} ${fmt(L.tA)}（IRR ${pct(L.iA)}）｜5年繳預繳${w?'總回報':'退保價值'} ${fmt(L.tB)}（IRR ${pct(L.iB)}）`);
+    return[
+      `5年繳預繳首次高於整付的年度：IRR ${cI?'第 '+cI.n+' 年':'未出現'}、單利 ${cS?'第 '+cS.n+' 年':'未出現'}｜兩方案均有數字的 ${both.length} 個年度中，5年繳 IRR 較高 ${both.filter(x=>x.iB>x.iA).length} 個、單利較高 ${both.filter(x=>x.sB>x.sA).length} 個`,
+      `第 ${L.n} 年（${L.n+age0} 歲）：整付${w?'總回報':'退保價值'} ${fmt(L.tA)}（IRR ${pct(L.iA)}）｜5年繳預繳${w?'總回報':'退保價值'} ${fmt(L.tB)}（IRR ${pct(L.iB)}）`
+    ];
   }
-  if(rows.length){
-    lines.push(mileLine(rows,pA,'整付達標年度','A'));
-    lines.push(mileLine(rows,pB,'5年繳預繳達標年度','B'));
-  }
-  return lines;
-}
-async function xlsx(){
-  if(typeof ExcelJS==='undefined'){alert(loc('Excel 元件未能載入，請檢查網絡後重新整理頁面。'));return;}
-  if(!XS.length){alert(loc('請至少選擇一個要匯出的分頁。'));return;}
-  if(!XK.length){alert(loc('請至少選擇一個要匯出的事項。'));return;}
-  const age0=AGE,nominal=+$('nominal').value||0,pA=+$('paidA').value,pB=+$('paidB').value;
-  if(!(pA>0)||!(pB>0)){alert(loc('請先輸入大於 0 的實付金額。'));return;}
-  const client=$('client').value.trim(),today=new Date().toLocaleDateString(lang==='sc'?'zh-CN':'zh-HK'),M=plist($('ms').value);
-  const prod=($('prod').value||'').trim()||'儲蓄保險計劃',cur=curName();
-  const RN=calc(pA,pB,'n'),RW=calc(pA,pB,'w');
-  if(!RN.length&&!RW.length){alert(loc('沒有可匯出的數據。'));return;}
-  const sub=(client?'客戶：'+client+'｜':'')+prod+'｜貨幣：'+cur+'｜製表日期：'+today;
-  const GN={S:'基本資料',A:'整付（實付 '+fmt(pA)+'）',B:'5年繳預繳（實付 '+fmt(pB)+'）',C:'比較'};
-  const DISCX='以上為建議書「現時預計情景」數字，包含非保證金額，實際金額可能較高或較低，一切以保單契約及建議書為準。';
-  const STAR='★ 及金色底：該年度單利或 IRR 較高的方案。「—」：該年度沒有建議書數字，或回報無法穩定求解。';
-  const colsN=xCols(false,XK),colsW=xCols(true,XK);
-  const wb=new ExcelJS.Workbook();
-  let ws,r;
+  async function xlsx(){
+    if(typeof ExcelJS==='undefined'){alert(loc('Excel 元件未能載入，請檢查網絡後重新整理頁面。'));return;}
+    if(!XS.length){alert(loc('請至少選擇一個要匯出的分頁。'));return;}
+    if(!XK.length){alert(loc('請至少選擇一個要匯出的事項。'));return;}
+    const age0=AGE,nominal=+$('nominal').value||0,pA=+$('paidA').value||1,pB=+$('paidB').value||1;
+    const client=$('client').value.trim(),today=new Date().toLocaleDateString('zh-HK'),M=plist($('ms').value);
+    const RN=calc(pA,pB,'n'),RW=calc(pA,pB,'w');
+    if(!RN.length&&!RW.length){alert(loc('沒有可匯出的數據。'));return;}
+    const sub=(client?'客戶：'+client+'｜':'')+'環宇盈活儲蓄保險計劃｜貨幣：美元｜製表日期：'+today;
+    const GN={S:'基本資料',A:'整付（實付 '+fmt(pA)+'）',B:'5年繳預繳（實付 '+fmt(pB)+'）',C:'比較'};
+    const DISC='以上為建議書「現時預計情景」數字，包含非保證金額，實際金額可能較高或較低，一切以保單契約及建議書為準。';
+    const STAR='★ 及金色底：該年度單利或 IRR 較高的方案。「—」：該年度沒有建議書數字。';
+    const colsN=xCols(false,XK),colsW=xCols(true,XK);
+    const wb=new ExcelJS.Workbook();
+    let ws,r;
 
-  if(XS.includes('sum')){
-    const NC=Math.max(12,colsN.length,colsW.length);
-    ws=wb.addWorksheet(loc('摘要'),{views:[{showGridLines:false}]});
-    xInit(ws,'整付 vs 5年繳預繳｜回報對比',sub,NC,X.navy);
-    const dc=p=>nominal?(p<=nominal?'優惠約 '+pct(1-p/nominal)+'（節省 '+fmt(nominal-p)+'）':'高於名義 '+fmt(p-nominal)):'';
-    r=xCards(ws,4,[
-      ['名義總保費（'+cur+'）',fmt(nominal),'兩個方案相同',X.navy],
-      ['整付｜優惠後實付',fmt(pA),dc(pA),X.blue],
-      ['5年繳預繳｜優惠後一次過實付',fmt(pB),dc(pB),X.gold],
-      ['本金差額',fmt(pA-pB),'整付多付的金額',X.navy]],3);
-    const ct=cheapText(pA,pB,cur);if(ct)r=xBar(ws,r,NC,ct);
-    [['n',RN,'不提取｜重點年度對比',colsN],['w',RW,'提取｜重點年度對比（按建議書提取安排）',colsW]].forEach(q=>{
-      const ww=q[0]==='w',rows=q[1].filter(x=>M.includes(x.n)),cols=q[3];
-      if(!rows.length||cols.length<=2)return;
-      r=xTable(ws,r,cols,rows,age0,GN,q[2]).next-1;
-      xConcl(q[1],pA,pB,age0,ww).forEach(t=>{r=xBar(ws,r,NC,t);});
-      r=xNote(ws,r,NC,'達標年度：回本＝總回報達實付；雙倍、三倍、十倍＝總回報達實付的 2、3、10 倍。');
-      r++;
+    /* 摘要 */
+    if(XS.includes('sum')){
+      const NC=Math.max(12,colsN.length,colsW.length);
+      ws=wb.addWorksheet(loc('摘要'),{views:[{showGridLines:false}]});
+      xInit(ws,'整付 vs 5年繳預繳｜回報對比',sub,NC,X.navy);
+      const dc=p=>nominal?'優惠約 '+pct(1-p/nominal)+'（節省 '+fmt(nominal-p)+'）':'';
+      r=xCards(ws,4,[
+        ['名義總保費',fmt(nominal),'兩個方案相同',X.navy],
+        ['整付｜優惠後實付',fmt(pA),dc(pA),X.blue],
+        ['5年繳預繳｜優惠後一次過實付',fmt(pB),dc(pB),X.gold],
+        ['本金差額',fmt(pA-pB),'整付多付的金額',X.navy]],3);
+      [['n',RN,'不提取｜重點年度對比',colsN],['w',RW,'提取｜重點年度對比（按建議書提取安排）',colsW]].forEach(q=>{
+        const w=q[0]==='w',rows=q[1].filter(x=>M.includes(x.n)),cols=q[3];
+        if(!rows.length||cols.length<=2)return;
+        r=xTable(ws,r,cols,rows,age0,GN,q[2]).next-1;
+        xConcl(q[1],pB,age0,w).forEach(t=>{r=xBar(ws,r,NC,t);});
+        r++;
+      });
+      [STAR,
+       '淨賺 ＝ 退保價值 ＋ 累計提取 − 實付保費；單利 ＝ 淨賺 ÷ 實付保費 ÷ 年數。',
+       'IRR 複利：第 0 年一次過付出實付保費，提取情景下每年末收取提取金額，於該年末退保取回退保價值，所得的年複利回報率。',
+       '5 年繳預繳方案首 1–4 年的退保價值未包括尚未動用的預繳保費餘額。',
+       DISC].forEach(t=>{r=xNote(ws,r,NC,t);});
+    }
+
+    /* 逐年對比 */
+    [['n',RN,'不提取逐年對比','不提取｜逐年對比',X.teal,colsN],['w',RW,'提取逐年對比','提取｜逐年對比',X.blue,colsW]].forEach(q=>{
+      const cols=q[5];
+      if(!XS.includes(q[0])||!q[1].length||cols.length<=2)return;
+      const n=Math.max(cols.length,8);
+      ws=wb.addWorksheet(loc(q[2]));xInit(ws,q[3],sub,n,q[4]);
+      const t=xTable(ws,4,cols,q[1],age0,GN);
+      ws.views=[{state:'frozen',xSplit:2,ySplit:t.hr,showGridLines:false}];
+      ws.pageSetup.printTitlesRow=(t.hr-1)+':'+t.hr;
+      let k=xNote(ws,t.next,n,STAR+'回報倍數 ＝ 淨賺 ÷ 實付保費。');
+      xNote(ws,k,n,DISC);
     });
-    [STAR,
-     '淨賺 ＝ 退保價值 ＋ 累計提取 − 實付保費；單利 ＝ 淨賺 ÷ 實付保費 ÷ 年數。',
-     'IRR 複利：第 0 年一次過付出實付保費，提取情景下每年末收取提取金額，於該年末退保取回退保價值，所得的年複利回報率。',
-     '5 年繳預繳方案首 1–4 年的退保價值未包括尚未動用的預繳保費餘額。',
-     DISCX].forEach(t=>{r=xNote(ws,r,NC,t);});
+
+    if(!wb.worksheets.length){alert(loc('按目前的選擇沒有可匯出的內容，請調整分頁或事項。'));return;}
+    const fn=loc((client?client+'_':'')+'整付vs5年繳預繳_回報對比').replace(/[\\/:*?"<>|]/g,'_');
+    const buf=await wb.xlsx.writeBuffer(),a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    a.download=fn+'.xlsx';document.body.appendChild(a);a.click();a.remove();
+    toast('✓ 已匯出 Excel');
   }
 
-  [['n',RN,'不提取逐年對比','不提取｜逐年對比',X.teal,colsN],['w',RW,'提取逐年對比','提取｜逐年對比',X.blue,colsW]].forEach(q=>{
-    const cols=q[5];
-    if(!XS.includes(q[0])||!q[1].length||cols.length<=2)return;
-    const n=Math.max(cols.length,8);
-    ws=wb.addWorksheet(loc(q[2]));xInit(ws,q[3],sub,n,q[4]);
-    const t=xTable(ws,4,cols,q[1],age0,GN);
-    ws.views=[{state:'frozen',xSplit:2,ySplit:t.hr,showGridLines:false}];
-    ws.pageSetup.printTitlesRow=(t.hr-1)+':'+t.hr;
-    let k=xNote(ws,t.next,n,STAR+'回報倍數 ＝ 淨賺 ÷ 實付保費。');
-    xNote(ws,k,n,DISCX);
-  });
-
-  if(!wb.worksheets.length){alert(loc('按目前的選擇沒有可匯出的內容，請調整分頁或事項。'));return;}
-  const fn=loc((client?client+'_':'')+'整付vs5年繳預繳_回報對比').replace(/[\\/:*?"<>|]/g,'_');
-  const buf=await wb.xlsx.writeBuffer(),a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
-  a.download=fn+'.xlsx';document.body.appendChild(a);a.click();a.remove();
-  toast('✓ 已匯出 Excel');
-}
-
-function pickYear(e){
-  const y=e.target.closest('[data-y]');
-  if(y&&y.dataset.y&&!y.disabled){sel=+y.dataset.y;render();}
-}
-$('langSeg').addEventListener('click',e=>{const t=e.target.closest('button');if(t&&t.dataset.lang!==lang)setLang(t.dataset.lang);});
-$('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=$(b.dataset.go);if(n)n.scrollIntoView({behavior:'smooth',block:'start'});});
-$('mN').onclick=()=>{mode='n';render();};
-$('mW').onclick=()=>{mode='w';render();};
-['nominal','paidA','paidB'].forEach(id=>$(id).addEventListener('input',render));
-$('cur').addEventListener('change',()=>{saveMeta();render();});
-$('prod').addEventListener('input',syncChrome);
-$('prod').addEventListener('change',saveMeta);
-$('age0').addEventListener('change',()=>{
-  const v=+$('age0').value;
-  if(Number.isInteger(v)&&v>=0&&v<=100){AGE=v;save();render();}
-  else{$('age0').value=AGE;toast('投保年齡請輸入 0–100 的整數');}
-});
-$('reset').onclick=()=>{
-  if(!confirm(loc('恢復內置建議書數字，並把投保年齡設回 7 歲？已匯入的數據會被取代。')))return;
-  D=builtin();AGE=7;SRC='builtin';
-  $('age0').value=7;$('prod').value=PROD0;
-  save();saveMeta();render();toast('已恢復內置數據');
-};
-$('ms').addEventListener('change',render);
-$('sl').addEventListener('input',e=>{if(!R.length)return;sel=R[+e.target.value].n;render();});
-$('chips').addEventListener('click',pickYear);
-$('miles').addEventListener('click',pickYear);
-$('tb').addEventListener('click',e=>{const tr=e.target.closest('tr[data-y]');if(tr){sel=+tr.dataset.y;render();}});
-$('full').onchange=()=>{table();refreshI18n($('tb'));};
-$('cols').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,i=K.indexOf(k);if(i>=0)K.splice(i,1);else K.push(k);table();refreshI18n($('s4'));});
-$('colAll').onclick=()=>{K=MET.map(m=>m.k);table();refreshI18n($('s4'));};
-$('colDef').onclick=()=>{K=KDEF.slice();table();refreshI18n($('s4'));};
-$('tbCopy').onclick=()=>{
-  const t=[...$('tb').rows].map(tr=>[...tr.cells].map(c=>c.innerText.replace(/\s+/g,' ').trim()).join('\t')).join('\n');
-  const title=loc('整付 vs 5年繳預繳｜'+(mode==='w'?'提取':'不提取')+'｜逐年對比\n');
-  const out=title+t+'\n\n'+loc(discExtra());
-  navigator.clipboard.writeText(out).then(()=>toast('✓ 已複製')).catch(()=>prompt(loc('請手動複製：'),out));
-};
-$('copyV').onclick=()=>{
-  const t=$('verdict').innerText.replace(/\n{3,}/g,'\n\n').trim();
-  const out=t+'\n\n'+loc(discExtra());
-  navigator.clipboard.writeText(out).then(()=>toast('✓ 已複製結論')).catch(()=>prompt(loc('請手動複製：'),out));
-};
-const tog=(arr,k)=>{const i=arr.indexOf(k);if(i>=0)arr.splice(i,1);else arr.push(k);};
-$('xsheets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tog(XS,b.dataset.k);drawX();});
-$('xcols').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tog(XK,b.dataset.k);drawX();});
-$('xAll').onclick=()=>{XK=MET.map(m=>m.k);drawX();};
-$('xDef').onclick=()=>{XK=XDEF.slice();drawX();};
-$('xSame').onclick=()=>{XK=K.slice();drawX();toast('已跟隨第 4 部分的選擇');};
-$('xl').onclick=()=>xlsx().catch(e=>alert(loc('匯出失敗：')+e.message));
-$('pdf').addEventListener('change',e=>{const f=[...e.target.files];if(f.length)handle(f);e.target.value='';});
-const dz=$('drop');
-['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over');}));
-['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over');}));
-dz.addEventListener('drop',e=>{const f=[...e.dataTransfer.files].filter(x=>/\.pdf$/i.test(x.name)||x.type==='application/pdf');if(f.length)handle(f);});
-document.addEventListener('keydown',e=>{
-  if(e.isComposing||e.keyCode===229||e.altKey||e.ctrlKey||e.metaKey)return;
-  const tag=document.activeElement&&document.activeElement.tagName;
-  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
-  if(e.key>='1'&&e.key<='5'){const n=$('s'+e.key);if(n){n.scrollIntoView({behavior:'smooth',block:'start'});e.preventDefault();}}
-  else if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&R.length){
-    let i=R.findIndex(r=>r.n===sel);
-    i=e.key==='ArrowRight'?Math.min(R.length-1,Math.max(0,i)+1):Math.max(0,i-1);
-    if(R[i]){sel=R[i].n;render();e.preventDefault();}
-  }
-});
-if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>{
-    es.forEach(en=>{
-      if(!en.isIntersecting)return;
-      document.querySelectorAll('#jump button').forEach(b=>b.classList.toggle('on',b.dataset.go===en.target.id));
-    });
-  },{rootMargin:'-15% 0px -75% 0px'});
-  ['s1','s2','s3','s4','s5'].forEach(id=>io.observe($(id)));
-}
-function applyMeta(){
-  const m=loadMeta();
-  if(m.prod)$('prod').value=m.prod;
-  if(m.cur&&CURN[m.cur])$('cur').value=m.cur;
-  $('age0').value=AGE;
-}
-applyMeta();
-drawX();
-render();
-let savedLang='tc';
-try{savedLang=localStorage.getItem(LKEY)||'tc';}catch(e){}
-setLang(savedLang);
-</script>
-</body>
-</html>
+  /* ===== 事件 ===== */
+  $('langSeg').addEventListener('click',e=>{const t=e.target.closest('button');if(t&&t.dataset.lang!==lang)setLang(t.dataset.lang);});
+  $('mN').onclick=()=>{mode='n';render();};
+  $('mW').onclick=()=>{mode='w';render();};
+  ['nominal','paidA','paidB'].forEach(id=>$(id).addEventListener('input',render));
+  $('ms').addEventListener('change',render);
+  $('sl').addEventListener('input',e=>{sel=R[+e.target.value].n;render();});
+  $('chips').addEventListener('click',e=>{const y=e.target.dataset.y;if(y){sel=+y;render();}});
+  $('tb').addEventListener('click',e=>{const tr=e.target.closest('tr[data-y]');if(tr){sel=+tr.dataset.y;render();}});
+  $('full').onchange=()=>table();
+  $('cols').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,i=K.indexOf(k);if(i>=0)K.splice(i,1);else K.push(k);table();});
+  $('colAll').onclick=()=>{K=MET.map(m=>m.k);table();};
+  $('colDef').onclick=()=>{K=KDEF.slice();table();};
+  $('tbCopy').onclick=()=>{
+    const t=[...$('tb').rows].map(tr=>[...tr.cells].map(c=>c.innerText.replace(/\s+/g,' ').trim()).join('\t')).join('\n');
+    const title=loc('整付 vs 5年繳預繳｜'+(mode==='w'?'提取':'不提取')+'｜逐年對比\n');
+    navigator.clipboard.writeText(title+t).then(()=>toast('✓ 已複製')).catch(()=>prompt(loc('請手動複製：'),title+t));
+  };
+  const tog=(arr,k)=>{const i=arr.indexOf(k);if(i>=0)arr.splice(i,1);else arr.push(k);};
+  $('xsheets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tog(XS,b.dataset.k);drawX();});
+  $('xcols').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tog(XK,b.dataset.k);drawX();});
+  $('xAll').onclick=()=>{XK=MET.map(m=>m.k);drawX();};
+  $('xDef').onclick=()=>{XK=XDEF.slice();drawX();};
+  $('xSame').onclick=()=>{XK=K.slice();drawX();toast('已跟隨第 4 部分的選擇');};
+  $('xl').onclick=()=>xlsx().catch(e=>alert(loc('匯出失敗：')+e.message));
+  $('pdf').addEventListener('change',e=>{const f=[...e.target.files];if(f.length)handle(f);e.target.value='';});
+  const dz=$('drop');
+  ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over');}));
+  ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over');}));
+  dz.addEventListener('drop',e=>{const f=[...e.dataTransfer.files].filter(x=>/\.pdf$/i.test(x.name));if(f.length)handle(f);});
+  drawX();
+  render();
+  let savedLang='tc';
+  try{savedLang=localStorage.getItem(LKEY)||'tc';}catch(e){}
+  setLang(savedLang);
+  </script>
+  </body>
+  </html>
